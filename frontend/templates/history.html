@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — Analysis History & Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h2 style="color: var(--primary-color);">Analysis History & Dashboard</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                {% if session.get('role') == 'admin' %}
+                    Showing all registered crop diagnoses across the system (Administrator View).
+                {% else %}
+                    Showing your private crop diagnosis and yield assessment history (Farmer: <strong>{{ session.get('username') }}</strong>).
+                {% endif %}
+            </p>
+        </div>
+        <a href="/analysis" class="btn">+ Run New Analysis</a>
+    </div>
+
+    <div id="history-alert" style="display: none; margin-bottom: 1rem;"></div>
+
+    {% if not records %}
+    <div style="text-align: center; padding: 3rem; background: var(--primary-light); border-radius: 8px;">
+        <h3>No Analysis Records Found</h3>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+            You have not submitted any crop analyses yet. Capture or upload a leaf photograph on the Crop Analysis page to run your first diagnosis.
+        </p>
+        <br>
+        <a href="/analysis" class="btn">Go to Crop Analysis</a>
+    </div>
+    {% else %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Crop</th>
+                    <th>Foliage Image</th>
+                    <th>AI Classification</th>
+                    <th>Confidence</th>
+                    <th>Yield Loss Impact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr id="row-{{ r.id }}">
+                    <td style="font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap;">{{ r.timestamp }}</td>
+                    <td><strong>{{ r.crop_type }}</strong></td>
+                    <td>
+                        <img src="/uploads/{{ r.image_filename }}" alt="Leaf thumbnail" style="width: 48px; height: 48px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
+                    </td>
+                    <td>
+                        <span class="badge {% if r.disease_status == 'Healthy' %}badge-success{% else %}badge-danger{% endif %}">
+                            {{ r.disease_status }}
+                        </span>
+                        {% if r.expert_notes %}
+                        <div style="margin-top: 4px;">
+                            <span class="badge" style="background: #fff8e1; color: #e65100; border: 1px solid #ffe082; font-size: 0.7rem; font-weight: 600;">
+                                👨‍🌾 Reviewed by {{ r.expert_reviewed_by }}
+                            </span>
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ r.confidence | format_confidence }}</strong></td>
+                    <td><span style="color: var(--danger-color); font-weight: 600;">{{ r.yield_impact_pct }}%</span></td>
+                    <td style="white-space: nowrap;">
+                        <a href="/results/{{ r.id }}" class="btn btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.82rem; text-decoration: none;">View</a>
+                        <button type="button" onclick="deleteRecord('{{ r.id }}', '{{ r.crop_type }}')" class="btn" style="padding: 0.35rem 0.65rem; font-size: 0.82rem; background: #c62828; margin-left: 0.35rem;">Delete</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function deleteRecord(analysisId, cropType) {
+    const confirmed = confirm(
+        `Are you sure you want to permanently delete this ${cropType} analysis record?\n\n` +
+        `Record ID: ${analysisId}\n\n` +
+        `This action cannot be undone. An audit log entry will be preserved for security verification.`
+    );
+
+    if (!confirmed) return;
+
+    const alertBox = document.getElementById("history-alert");
+
+    try {
+        const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+        const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '{{ csrf_token }}';
+
+        const response = await fetch(`/api/analysis/${analysisId}`, {
+            method: "DELETE",
+            headers: {
+                "Accept": "application/json",
+                "X-CSRFToken": csrfToken
+            }
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            const row = document.getElementById(`row-${analysisId}`);
+            if (row) {
+                row.style.transition = "opacity 0.3s";
+                row.style.opacity = "0";
+                setTimeout(() => row.remove(), 300);
+            }
+            if (alertBox) {
+                alertBox.className = "alert alert-success";
+                alertBox.innerText = data.message || "Record successfully deleted.";
+                alertBox.style.display = "block";
+            }
+        } else {
+            if (alertBox) {
+                alertBox.className = "alert alert-danger";
+                alertBox.innerText = data.error || "Failed to delete analysis record.";
+                alertBox.style.display = "block";
+            } else {
+                alert(data.error || "Failed to delete record.");
+            }
+        }
+    } catch (err) {
+        alert("Network error: " + err.message);
+    }
+}
+</script>
+{% endblock %}

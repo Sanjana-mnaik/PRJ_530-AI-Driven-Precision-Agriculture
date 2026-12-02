@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — User Profile{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 750px; margin: 1.5rem auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-light); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <div>
+            <h2 style="color: var(--primary-color); margin-bottom: 0.25rem;">{{ user.full_name }}</h2>
+            <span class="badge badge-success" style="text-transform: uppercase;">{{ user.role }}</span>
+        </div>
+        <div>
+            <a href="/analysis" class="btn">New Crop Analysis</a>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+        <div>
+            <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Account Information</h4>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Role Authority:</strong> {{ user.role }}</p>
+            <p><strong>Joined:</strong> {{ user.created_at }}</p>
+        </div>
+
+        <div>
+            <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Activity Summary</h4>
+            <p><strong>Total Analyses Run:</strong> {{ stats.total_analyses }}</p>
+            <p><strong>Healthy Crops Verified:</strong> {{ stats.healthy_count }}</p>
+            <p><strong>Pathology Alerts:</strong> {{ stats.diseased_count }}</p>
+            <p><strong>Field Health Ratio:</strong> {{ stats.healthy_pct }}%</p>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 1rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <a href="/history" class="btn btn-secondary">View Analysis Records</a>
+        {% if user.role == 'admin' %}
+            <a href="/admin" class="btn" style="background: #e65100;">Go to Admin Dashboard</a>
+        {% endif %}
+        <form action="/logout" method="POST" style="margin-left: auto; display: inline;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="btn btn-secondary">Log Out</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

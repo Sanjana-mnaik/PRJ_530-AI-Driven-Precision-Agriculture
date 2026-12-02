@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — Precision Agriculture for Farmers{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="card" style="padding: 3.5rem 2.5rem; background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 50%, #f1f8e9 100%); border-left: 6px solid var(--primary-color); border-radius: 12px; margin-bottom: 2.5rem;">
+    <div style="max-width: 850px;">
+        <span style="display: inline-block; background-color: var(--primary-color); color: #ffffff; padding: 0.3rem 0.85rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">
+            🌾 Precision Agriculture Platform
+        </span>
+        <h1 style="color: #1b5e20; font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.2rem;">
+            Protect Your Harvest With Real-Time AI Crop Health Diagnosis
+        </h1>
+        <p style="font-size: 1.15rem; color: #37474f; line-height: 1.7; margin-bottom: 2rem;">
+            Empowering farmers with instant deep-learning plant pathology detection, field microclimate risk modeling, and defensible yield impact analysis. Built strictly on <strong>verified, real plant leaf photographs</strong>.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+            <a href="/analysis" class="btn" style="font-size: 1.1rem; padding: 0.9rem 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);">
+                🌿 Start Crop Analysis Now &rarr;
+            </a>
+            {% if not session.get('user_id') %}
+            <a href="/register" class="btn btn-secondary" style="font-size: 1.05rem; padding: 0.9rem 1.8rem; border-radius: 8px;">
+                Create Free Account
+            </a>
+            {% else %}
+            <a href="/history" class="btn btn-secondary" style="font-size: 1.05rem; padding: 0.9rem 1.8rem; border-radius: 8px;">
+                View My History
+            </a>
+            {% endif %}
+            <a href="/blockchain" class="btn" style="background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); font-size: 1.05rem; padding: 0.8rem 1.6rem; border-radius: 8px;">
+                🔗 Audit Ledger
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Key Highlights -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-top: 4px solid var(--primary-color); text-align: center;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📸</div>
+        <h4 style="color: var(--primary-color); margin-bottom: 0.4rem; font-size: 1.1rem;">Real Leaf Data Only</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
+            100% genuine PlantVillage field leaf photographs. No synthetic, AI-generated, or procedurally rendered images.
+        </p>
+    </div>
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-top: 4px solid #0288d1; text-align: center;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🧠</div>
+        <h4 style="color: #0288d1; margin-bottom: 0.4rem; font-size: 1.1rem;">MobileNetV2 PyTorch</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
+            Optimized lightweight convolutional neural network capable of real-time sub-second inference in edge and field environments.
+        </p>
+    </div>
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-top: 4px solid #f57f17; text-align: center;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🌦️</div>
+        <h4 style="color: #f57f17; margin-bottom: 0.4rem; font-size: 1.1rem;">Microclimate Risk</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
+            Evaluates ambient temperature, relative humidity, soil type, and crop stage to quantify true yield vulnerability.
+        </p>
+    </div>
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-top: 4px solid #6a1b9a; text-align: center;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🛡️</div>
+        <h4 style="color: #6a1b9a; margin-bottom: 0.4rem; font-size: 1.1rem;">Tamper-Proof Audit</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
+            Cryptographic SHA-256 hash chaining records every diagnosis and user action to guarantee immutable audit logs.
+        </p>
+    </div>
+</div>
+
+<!-- Real Plant Leaf Samples Showcase -->
+<div class="card" style="margin-bottom: 2.5rem;">
+    <div style="text-align: center; max-width: 700px; margin: 0 auto 2rem auto;">
+        <h2 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 0.5rem;">
+            Verified Crop Pathology Showcase
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 1rem;">
+            KrishiAI is trained and validated on real field photographs across key staple crops to identify early and late-stage symptoms accurately.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+        <!-- Corn Sample -->
+        <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column;">
+            <div style="height: 200px; background-color: #eee; overflow: hidden; position: relative;">
+                <img src="{{ url_for('static', filename='images/corn_sample.jpg') }}" alt="Real Corn Leaf Photograph" style="width: 100%; height: 100%; object-fit: cover;">
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;">Verified Field Photo</span>
+            </div>
+            <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column;">
+                <h3 style="color: #2e7d32; font-size: 1.2rem; margin-bottom: 0.4rem;">Corn (Maize)</h3>
+                <p style="font-size: 0.85rem; color: #78909c; font-style: italic; margin-bottom: 0.75rem;">Zea mays</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; flex: 1;">
+                    Detects <strong>Common Rust</strong> (<em>Puccinia sorghi</em>) characterized by golden-brown pustules on both leaf surfaces, and distinguishes healthy foliage to prevent unnecessary fungicide applications.
+                </p>
+                <div style="background: #e8f5e9; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: #1b5e20;">
+                    ✓ <strong>Supported:</strong> Common Rust, Healthy
+                </div>
+            </div>
+        </div>
+
+        <!-- Potato Sample -->
+        <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column;">
+            <div style="height: 200px; background-color: #eee; overflow: hidden; position: relative;">
+                <img src="{{ url_for('static', filename='images/potato_sample.jpg') }}" alt="Real Potato Leaf Photograph" style="width: 100%; height: 100%; object-fit: cover;">
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;">Verified Field Photo</span>
+            </div>
+            <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column;">
+                <h3 style="color: #2e7d32; font-size: 1.2rem; margin-bottom: 0.4rem;">Potato</h3>
+                <p style="font-size: 0.85rem; color: #78909c; font-style: italic; margin-bottom: 0.75rem;">Solanum tuberosum</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; flex: 1;">
+                    Diagnoses lethal <strong>Late Blight</strong> (<em>Phytophthora infestans</em>) with water-soaked lesions and white sporulation, alongside concentric target-board <strong>Early Blight</strong> (<em>Alternaria solani</em>).
+                </p>
+                <div style="background: #e8f5e9; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: #1b5e20;">
+                    ✓ <strong>Supported:</strong> Early Blight, Late Blight, Healthy
+                </div>
+            </div>
+        </div>
+
+        <!-- Tomato Sample -->
+        <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column;">
+            <div style="height: 200px; background-color: #eee; overflow: hidden; position: relative;">
+                <img src="{{ url_for('static', filename='images/tomato_sample.jpg') }}" alt="Real Tomato Leaf Photograph" style="width: 100%; height: 100%; object-fit: cover;">
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;">Verified Field Photo</span>
+            </div>
+            <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column;">
+                <h3 style="color: #2e7d32; font-size: 1.2rem; margin-bottom: 0.4rem;">Tomato</h3>
+                <p style="font-size: 0.85rem; color: #78909c; font-style: italic; margin-bottom: 0.75rem;">Solanum lycopersicum</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; flex: 1;">
+                    Differentiates foliar necrotic rings of <strong>Early Blight</strong> from rapid blighting and leaf collapse caused by <strong>Late Blight</strong>, advising protective copper sprays before harvest loss occurs.
+                </p>
+                <div style="background: #e8f5e9; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: #1b5e20;">
+                    ✓ <strong>Supported:</strong> Early Blight, Late Blight, Healthy
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="card" style="margin-bottom: 2.5rem; background: #ffffff;">
+    <h2 style="color: var(--primary-color); font-size: 1.8rem; text-align: center; margin-bottom: 2rem;">
+        How KrishiAI Works for Your Farm
+    </h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+        <div style="text-align: center; padding: 1rem;">
+            <div style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.3rem; margin: 0 auto 1rem auto;">1</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Capture or Upload</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                Use your smartphone or tablet camera directly in the browser to snap a leaf photo, or upload an existing image.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 1rem;">
+            <div style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.3rem; margin: 0 auto 1rem auto;">2</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Set Field Context</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                Input local field parameters like ambient temperature, relative humidity, soil type, and current crop growth stage.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 1rem;">
+            <div style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.3rem; margin: 0 auto 1rem auto;">3</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Instant AI Inference</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                The PyTorch MobileNetV2 deep learning model analyzes foliar pathology and calculates confidence scores in under a second.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 1rem;">
+            <div style="width: 50px; height: 50px; line-height: 50px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.3rem; margin: 0 auto 1rem auto;">4</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Protect Yield</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                Get immediate defensible yield loss risk percentages, agronomic mitigation tips, and an immutable audit trail record.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Supported Crops & Pathologies Table -->
+<div class="card" style="margin-bottom: 2.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+        <h3 style="color: var(--primary-color); margin: 0; font-size: 1.3rem;">
+            📋 Supported Crops & Target Classes (8 Verified Classes)
+        </h3>
+        <span style="background: #e8f5e9; color: #1b5e20; font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: 4px; font-weight: 600;">
+            Active Loaded Model
+        </span>
+    </div>
+    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+        The currently deployed PyTorch MobileNetV2 model is trained and verified on 1,199 genuine PlantVillage field photographs across these 8 classes. Planned expansion targets (Grape, Chili, Rice, Wheat, Cotton, Sugarcane) are documented in our research pipeline.
+    </p>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+            <thead>
+                <tr style="background: #e8f5e9; color: #1b5e20;">
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7;">Crop</th>
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7;">Target Class</th>
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7;">Causal Agent / Condition</th>
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7;">Dataset Provenance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Corn</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Corn common rust</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Puccinia sorghi</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Corn</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Corn healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Potato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Potato early blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Alternaria solani</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Potato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Potato late blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Phytophthora infestans</em> (Oomycete)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Potato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Potato healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Tomato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Tomato early blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Alternaria solani</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Tomato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Tomato late blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Phytophthora infestans</em> (Oomycete)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Tomato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Tomato healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">Verified Real PlantVillage</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Agricultural Advisory Disclaimer -->
+<div class="card" style="background: #fff8e1; border-left: 6px solid #f57f17; padding: 1.5rem;">
+    <h4 style="color: #e65100; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        ⚠️ Agricultural Advisory & Expert Confirmation Notice
+    </h4>
+    <p style="color: #4e342e; font-size: 0.95rem; line-height: 1.6; margin: 0;">
+        KrishiAI predictions, confidence scores, and yield vulnerability estimates are strictly computational decision-support tools designed to assist in farm scout monitoring. Because field conditions, microclimatic variations, and multi-pathogen co-infections can introduce ambiguity, critical crop management decisions (such as large-scale pesticide or fungicide applications) should be confirmed by a certified agronomist or local agricultural extension officer.
+    </p>
+</div>
+
+<!-- Final CTA Banner -->
+<div class="card" style="text-align: center; padding: 2.5rem; background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); color: #ffffff;">
+    <h2 style="color: #ffffff; font-size: 2rem; margin-bottom: 1rem;">Ready to Diagnose Your Crops?</h2>
+    <p style="color: #e8f5e9; font-size: 1.1rem; max-width: 650px; margin: 0 auto 1.5rem auto;">
+        Snap a photo in the field or upload from your device to receive an instant pathology diagnosis and customized agronomic guidance.
+    </p>
+    <a href="/analysis" class="btn" style="background-color: #ffffff; color: #1b5e20; font-size: 1.1rem; padding: 0.85rem 2.2rem; font-weight: 700;">
+        Launch Crop Analysis
+    </a>
+</div>
+{% endblock %}

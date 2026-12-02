@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — AI-Powered Crop Health Monitoring & Yield Optimization{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="card" style="padding: 3.5rem 2.5rem; background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 50%, #f1f8e9 100%); border-left: 6px solid var(--primary-color); border-radius: 12px; margin-bottom: 2.5rem;">
+    <div style="max-width: 860px;">
+        <span style="display: inline-flex; align-items: center; gap: 0.4rem; background-color: var(--primary-color); color: #ffffff; padding: 0.35rem 0.95rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1.25rem;">
+            🌾 Precision Agriculture Platform
+        </span>
+        <h1 style="color: #1b5e20; font-size: 2.5rem; font-weight: 800; line-height: 1.25; margin-bottom: 1.25rem; letter-spacing: -0.5px;">
+            AI-Powered Crop Health Monitoring and Yield Optimization
+        </h1>
+        <p style="font-size: 1.15rem; color: #37474f; line-height: 1.7; margin-bottom: 2rem;">
+            KrishiAI combines AI-based leaf disease identification, environmental risk assessment and agronomic insights to support informed crop-management decisions.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+            <a href="/analysis" class="btn" style="font-size: 1.05rem; padding: 0.85rem 1.85rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25); display: inline-flex; align-items: center; gap: 0.5rem;">
+                🌿 Start Crop Analysis Now &rarr;
+            </a>
+            {% if not session.get('user_id') %}
+            <a href="/register" class="btn btn-secondary" style="font-size: 1.05rem; padding: 0.85rem 1.85rem; border-radius: 8px;">
+                Create Free Account
+            </a>
+            {% else %}
+            <a href="/history" class="btn btn-secondary" style="font-size: 1.05rem; padding: 0.85rem 1.85rem; border-radius: 8px;">
+                View My History
+            </a>
+            {% endif %}
+            <a href="/blockchain" class="btn" style="background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); font-size: 1.05rem; padding: 0.75rem 1.6rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.4rem;">
+                🔗 Audit Ledger
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Key Highlights -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
+    <div class="card" style="margin-bottom: 0; padding: 1.75rem 1.5rem; border-top: 4px solid var(--primary-color); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.6rem; line-height: 1;">📸</div>
+        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 700;">Real Leaf Image Analysis</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+            Analyses crop-leaf photographs from supported datasets and farmer-submitted images.
+        </p>
+    </div>
+    <div class="card" style="margin-bottom: 0; padding: 1.75rem 1.5rem; border-top: 4px solid #0288d1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.6rem; line-height: 1;">🧠</div>
+        <h4 style="color: #0288d1; margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 700;">MobileNetV2 AI Model</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+            Uses a trained deep-learning model for potential crop disease identification.
+        </p>
+    </div>
+    <div class="card" style="margin-bottom: 0; padding: 1.75rem 1.5rem; border-top: 4px solid #f57f17; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.6rem; line-height: 1;">🌦️</div>
+        <h4 style="color: #f57f17; margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 700;">Environmental Risk Assessment</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+            Considers temperature, rainfall, humidity and soil drainage to assess environmental stress.
+        </p>
+    </div>
+    <div class="card" style="margin-bottom: 0; padding: 1.75rem 1.5rem; border-top: 4px solid #6a1b9a; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100%;">
+        <div style="font-size: 2.2rem; margin-bottom: 0.6rem; line-height: 1;">🛡️</div>
+        <h4 style="color: #6a1b9a; margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 700;">Blockchain Audit Trail</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+            Maintains tamper-evident records of crop analysis activities.
+        </p>
+    </div>
+</div>
+
+<!-- Real Plant Leaf Samples Showcase -->
+<div class="card" style="margin-bottom: 2.5rem;">
+    <div style="text-align: center; max-width: 720px; margin: 0 auto 2rem auto;">
+        <h2 style="color: var(--primary-color); font-size: 1.85rem; font-weight: 700; margin-bottom: 0.5rem;">
+            Verified Crop Pathology Showcase
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6;">
+            KrishiAI uses a deep-learning model trained on crop-leaf images to identify potential disease symptoms across supported crop categories.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <!-- Corn Sample -->
+        <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+            <div style="height: 210px; background-color: #eee; overflow: hidden; position: relative;">
+                <img src="{{ url_for('static', filename='images/corn_sample.jpg') }}" alt="Corn Leaf Photograph" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.72); color: #fff; font-size: 0.75rem; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Dataset Specimen</span>
+            </div>
+            <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column;">
+                <h3 style="color: #2e7d32; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem;">Corn (Maize)</h3>
+                <p style="font-size: 0.85rem; color: #78909c; font-style: italic; margin-bottom: 0.75rem;">Zea mays</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem; flex: 1;">
+                    Identifies <strong>Common Rust</strong> (<em>Puccinia sorghi</em>) characterized by cinnamon-brown pustules on both leaf surfaces, and distinguishes healthy foliage to assist targeted crop management.
+                </p>
+                <div style="background: #e8f5e9; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: #1b5e20; font-weight: 500; border: 1px solid #c8e6c9;">
+                    ✓ <strong>Supported:</strong> Common Rust, Healthy
+                </div>
+            </div>
+        </div>
+
+        <!-- Potato Sample -->
+        <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+            <div style="height: 210px; background-color: #eee; overflow: hidden; position: relative;">
+                <img src="{{ url_for('static', filename='images/potato_sample.jpg') }}" alt="Potato Leaf Photograph" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.72); color: #fff; font-size: 0.75rem; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Dataset Specimen</span>
+            </div>
+            <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column;">
+                <h3 style="color: #2e7d32; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem;">Potato</h3>
+                <p style="font-size: 0.85rem; color: #78909c; font-style: italic; margin-bottom: 0.75rem;">Solanum tuberosum</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem; flex: 1;">
+                    Differentiates destructive <strong>Late Blight</strong> (<em>Phytophthora infestans</em>) with water-soaked lesions from concentric target-board <strong>Early Blight</strong> (<em>Alternaria solani</em>), alongside healthy foliage.
+                </p>
+                <div style="background: #e8f5e9; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: #1b5e20; font-weight: 500; border: 1px solid #c8e6c9;">
+                    ✓ <strong>Supported:</strong> Early Blight, Late Blight, Healthy
+                </div>
+            </div>
+        </div>
+
+        <!-- Tomato Sample -->
+        <div style="border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+            <div style="height: 210px; background-color: #eee; overflow: hidden; position: relative;">
+                <img src="{{ url_for('static', filename='images/tomato_sample.jpg') }}" alt="Tomato Leaf Photograph" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.72); color: #fff; font-size: 0.75rem; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Dataset Specimen</span>
+            </div>
+            <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column;">
+                <h3 style="color: #2e7d32; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.25rem;">Tomato</h3>
+                <p style="font-size: 0.85rem; color: #78909c; font-style: italic; margin-bottom: 0.75rem;">Solanum lycopersicum</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem; flex: 1;">
+                    Distinguishes foliar necrotic rings of <strong>Early Blight</strong> (<em>Alternaria solani</em>) from rapid tissue blighting caused by <strong>Late Blight</strong> (<em>Phytophthora infestans</em>), supporting timely agronomic interventions.
+                </p>
+                <div style="background: #e8f5e9; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: #1b5e20; font-weight: 500; border: 1px solid #c8e6c9;">
+                    ✓ <strong>Supported:</strong> Early Blight, Late Blight, Healthy
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="card" style="margin-bottom: 2.5rem; background: #ffffff;">
+    <h2 style="color: var(--primary-color); font-size: 1.85rem; font-weight: 700; text-align: center; margin-bottom: 2rem;">
+        How KrishiAI Works
+    </h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+        <div style="text-align: center; padding: 1rem; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 48px; height: 48px; line-height: 48px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.25rem; margin-bottom: 1rem; border: 2px solid #a5d6a7;">1</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary); font-size: 1.05rem; font-weight: 700;">Capture or Upload</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                Capture a crop-leaf photograph or upload an existing image.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 1rem; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 48px; height: 48px; line-height: 48px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.25rem; margin-bottom: 1rem; border: 2px solid #a5d6a7;">2</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary); font-size: 1.05rem; font-weight: 700;">Set Field Context</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                Enter crop type, growth stage and available environmental information.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 1rem; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 48px; height: 48px; line-height: 48px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.25rem; margin-bottom: 1rem; border: 2px solid #a5d6a7;">3</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary); font-size: 1.05rem; font-weight: 700;">AI Crop Health Assessment</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                Analyse the image, identify potential disease symptoms and assess crop vulnerability.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 1rem; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 48px; height: 48px; line-height: 48px; border-radius: 50%; background: #e8f5e9; color: var(--primary-color); font-weight: 700; font-size: 1.25rem; margin-bottom: 1rem; border: 2px solid #a5d6a7;">4</div>
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-primary); font-size: 1.05rem; font-weight: 700;">Recommendations and Expert Review</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                Receive crop-management guidance and access agronomist review.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Supported Crops & Pathologies Table -->
+<div class="card" style="margin-bottom: 2.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+        <h3 style="color: var(--primary-color); margin: 0; font-size: 1.3rem; font-weight: 700;">
+            📋 Supported Crops & Target Classes (14 Verified Classes)
+        </h3>
+        <span style="background: #e8f5e9; color: #1b5e20; font-size: 0.8rem; padding: 0.3rem 0.75rem; border-radius: 4px; font-weight: 600; border: 1px solid #c8e6c9;">
+            Active Deployed Model
+        </span>
+    </div>
+    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
+        The active deployed PyTorch MobileNetV2 architecture operates on 14 verified classes across 5 agricultural crops. Training and validation datasets are sourced from established plant pathology benchmark repositories with calibrated inference.
+    </p>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+            <thead>
+                <tr style="background: #e8f5e9; color: #1b5e20;">
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7; font-weight: 700;">Crop</th>
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7; font-weight: 700;">Target Class</th>
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7; font-weight: 700;">Causal Agent / Condition</th>
+                    <th style="padding: 0.75rem 1rem; border-bottom: 2px solid #a5d6a7; font-weight: 700;">Dataset Provenance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Corn</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Corn common rust</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Puccinia sorghi</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Corn</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Corn healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Grape</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Grape black rot</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Guignardia bidwellii</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Grape</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Grape Esca (Black Measles)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Phaeomoniella chlamydospora</em> / <em>Phaeoacremonium</em> (Fungal complex)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Grape</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Grape leaf blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Pseudocercospora vitis</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Grape</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Grape healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Pepper</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Pepper bacterial spot</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Xanthomonas campestris</em> pv. <em>vesicatoria</em> (Bacterium)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Pepper</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Pepper healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Potato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Potato early blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Alternaria solani</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Potato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Potato late blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Phytophthora infestans</em> (Oomycete)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Potato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Potato healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Tomato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Tomato early blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Alternaria solani</em> (Fungus)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Tomato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Tomato late blight</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);"><em>Phytophthora infestans</em> (Oomycete)</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); font-weight: 600;">Tomato</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Tomato healthy</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color);">Healthy foliage</td>
+                    <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); color: #2e7d32;">PlantVillage Benchmark Dataset</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Agricultural Advisory Disclaimer -->
+<div class="card" style="background: #fff8e1; border-left: 6px solid #f57f17; padding: 1.5rem; border-radius: 8px;">
+    <h4 style="color: #e65100; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700;">
+        ⚠️ Agricultural Advisory Notice
+    </h4>
+    <p style="color: #4e342e; font-size: 0.95rem; line-height: 1.6; margin: 0;">
+        KrishiAI provides AI-assisted crop-health assessments and decision-support recommendations. Actual field conditions may vary. Important crop-management decisions, particularly chemical treatments, should be confirmed with a qualified agronomist or local agricultural extension officer. Always follow registered product labels and safety instructions.
+    </p>
+</div>
+
+<!-- Final CTA Banner -->
+<div class="card" style="text-align: center; padding: 3rem 2rem; background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); color: #ffffff; border-radius: 12px; margin-bottom: 1.5rem;">
+    <h2 style="color: #ffffff; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem;">Ready to Diagnose Your Crops?</h2>
+    <p style="color: #e8f5e9; font-size: 1.1rem; max-width: 650px; margin: 0 auto 1.75rem auto; line-height: 1.6;">
+        Snap a photo in the field or upload from your device to receive an instant pathology diagnosis and customized agronomic guidance.
+    </p>
+    <a href="/analysis" class="btn" style="background-color: #ffffff; color: #1b5e20; font-size: 1.05rem; padding: 0.85rem 2.2rem; font-weight: 700; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+        Launch Crop Analysis
+    </a>
+</div>
+{% endblock %}

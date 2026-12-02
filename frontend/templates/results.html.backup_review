@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — Analysis Results{% endblock %}
+
+{% block content %}
+{% if not record %}
+<div class="card badge-danger" style="padding: 2rem; text-align: center;">
+    <h2>Analysis Record Not Found</h2>
+    <p>The analysis record ID '{{ analysis_id }}' could not be located in the database.</p>
+    <br>
+    <a href="/analysis" class="btn">Start New Analysis</a>
+</div>
+{% else %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+        <h2 style="color: var(--primary-color);">Crop Health &amp; Yield Analysis</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Analysis ID: <code>{{ record.id }}</code> | Timestamp: {{ record.timestamp }}
+        </p>
+    </div>
+    <a href="/analysis" class="btn btn-secondary">&larr; New Analysis</a>
+</div>
+
+<!-- Crop Selection Conflict Warning -->
+{% if record.decision_support.crop_conflict_warning %}
+<div class="card" style="background: #fff3e0; border-left: 6px solid #e65100; margin-bottom: 1.5rem; padding: 1.25rem;">
+    <h4 style="color: #bf360c; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem;">
+        ⚠️ Crop Selection Notice &amp; Safety Hold
+    </h4>
+    <p style="color: #3e2723; font-size: 0.95rem; margin: 0 0 0.75rem 0; line-height: 1.5;">
+        {{ record.decision_support.crop_conflict_warning }}
+    </p>
+    {% if record.decision_support.selected_crop_candidate %}
+    <div style="background: #ffffff; border: 1px dashed #d84315; border-radius: 6px; padding: 0.75rem 1rem;">
+        <span style="font-weight: 700; color: #d84315; font-size: 0.85rem; text-transform: uppercase;">Unconfirmed Candidate Evaluation for {{ record.crop_type }}</span>
+        <p style="margin: 0.25rem 0 0 0; font-size: 0.95rem; color: #212121;">
+            <strong>Most Likely Within Selected Crop:</strong> {{ record.decision_support.selected_crop_candidate.class.replace('___', ' - ').replace('_', ' ') }}
+            <span style="color: var(--text-secondary); font-size: 0.85rem;">({{ record.decision_support.selected_crop_candidate.raw_confidence | format_confidence }} probability)</span>
+        </p>
+        <small style="color: #e65100; font-size: 0.8rem; display: block; margin-top: 0.2rem;">
+            * Important: This is an unconfirmed candidate evaluation for your chosen crop, not a verified diagnosis. Chemical treatments are withheld.
+        </small>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="results-grid">
+    <!-- Left Column: Image & AI Classification -->
+    <div>
+        <div class="card" style="text-align: center;">
+            <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Analyzed Crop Image</h3>
+            <img src="/uploads/{{ record.image_filename }}" alt="Crop Image" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 6px; box-shadow: var(--shadow);">
+            
+            <div style="margin-top: 1.5rem; text-align: left; font-size: 0.95rem;">
+                <p><strong>Original File:</strong> {{ record.original_filename }}</p>
+                <p><strong>Selected Crop:</strong> {{ record.crop_type }}</p>
+                <p><strong>Growth Stage:</strong> {{ record.growth_stage }}</p>
+                <p><strong>AI Architecture:</strong> PyTorch MobileNetV2</p>
+            </div>
+        </div>
+
+        <!-- Pre-Inference Image Quality & Foliar Validation Card -->
+        {% if record.decision_support and record.decision_support.image_quality %}
+        <div class="card" style="font-size: 0.85rem;">
+            <h4 style="margin-bottom: 0.6rem; color: var(--primary-color); display: flex; align-items: center; justify-content: space-between;">
+                <span>🔬 Image Quality &amp; Foliar Validation</span>
+                {% if record.decision_support.image_quality.is_suitable %}
+                <span class="badge badge-success" style="font-size: 0.75rem;">Verified Suitable</span>
+                {% else %}
+                <span class="badge badge-danger" style="font-size: 0.75rem;">Quality Advisory</span>
+                {% endif %}
+            </h4>
+            
+            {% if record.decision_support.image_quality.suitability_warning %}
+            <div style="background: #fff3e0; border-left: 3px solid #f57c00; padding: 0.5rem 0.75rem; border-radius: 4px; margin-bottom: 0.75rem;">
+                <p style="color: #bf360c; font-size: 0.8rem; margin: 0;">
+                    ⚠️ {{ record.decision_support.image_quality.suitability_warning }}
+                </p>
+            </div>
+            {% endif %}
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; text-align: left;">
+                <div style="background: #f8f9fa; padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border-color);">
+                    <span style="color: var(--text-secondary); font-size: 0.75rem;">Focus / Sharpness:</span>
+                    <p style="margin: 0.2rem 0 0 0; font-weight: 600; color: {% if record.decision_support.image_quality.is_blurry %}#c62828{% else %}#2e7d32{% endif %};">
+                        {% if record.decision_support.image_quality.is_blurry %}Blurry (Defocus){% else %}Sharp &amp; In-Focus{% endif %}
+                    </p>
+                    <small style="color: var(--text-secondary); font-size: 0.7rem;">Var: {{ record.decision_support.image_quality.blur_variance }}</small>
+                </div>
+                <div style="background: #f8f9fa; padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border-color);">
+                    <span style="color: var(--text-secondary); font-size: 0.75rem;">Foliar Leaf Coverage:</span>
+                    <p style="margin: 0.2rem 0 0 0; font-weight: 600; color: {% if record.decision_support.image_quality.is_non_foliar %}#c62828{% else %}#2e7d32{% endif %};">
+                        {% if record.decision_support.image_quality.foliar_ratio is not none %}{{ (record.decision_support.image_quality.foliar_ratio * 100) | round(1) }}%{% else %}N/A{% endif %}
+                    </p>
+                    <small style="color: var(--text-secondary); font-size: 0.7rem;">Target: &gt;15% canopy</small>
+                </div>
+            </div>
+
+            {% if record.decision_support.image_quality.chlorophyll_ratio is not none and record.decision_support.image_quality.chlorophyll_ratio > 0 %}
+            <div style="margin-top: 0.6rem; font-size: 0.75rem; color: var(--text-secondary); border-top: 1px dashed var(--border-color); padding-top: 0.5rem;">
+                <span>Chlorophyll Fraction: <strong>{{ (record.decision_support.image_quality.chlorophyll_ratio * 100) | round(1) }}%</strong></span>
+                <span style="margin-left: 0.75rem;">Lesion Fraction: <strong>{{ (record.decision_support.image_quality.necrotic_ratio * 100) | round(1) }}%</strong></span>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <h4 style="margin-bottom: 0.8rem; color: var(--primary-color);">Top Candidate Predictions</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                Calibrated posterior probabilities across supported classes (Temperature = 0.92):
+            </p>
+            {% for pred in record.top_predictions %}
+            <div style="margin-bottom: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                    <span>{{ pred.class.replace('___', ' - ').replace('_', ' ') }}</span>
+                    <span>{{ pred.confidence | format_confidence }}</span>
+                </div>
+                <div style="background: #e0e0e0; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 4px;">
+                    <div style="background: var(--primary-color); height: 100%; width: {% if pred.confidence > 100 %}100{% else %}{{ pred.confidence }}{% endif %}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+            <small style="color: var(--text-secondary); display: block; margin-top: 0.5rem; font-size: 0.75rem;">
+                * Calibrated confidence reflects statistical model posterior probability on reference training leaf patterns, not guaranteed field infallibility.
+            </small>
+        </div>
+    </div>
+
+    <!-- Right Column: Results, Yield & Decision Support -->
+    <div>
+        <!-- AI Diagnosis Banner -->
+        <div class="card" style="border-left: 6px solid {% if record.disease_status == 'Healthy' %}var(--success-color){% else %}var(--danger-color){% endif %};">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                    <span class="badge {% if record.disease_status == 'Healthy' %}badge-success{% else %}badge-danger{% endif %}">
+                        {{ record.health_category }}
+                    </span>
+                    <h2 style="margin-top: 0.5rem; color: var(--text-primary);">{{ record.disease_status }}</h2>
+                    {% if record.decision_support.causal_agent and record.decision_support.causal_agent != 'N/A' %}
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; font-style: italic;">
+                        Causal Organism: {{ record.decision_support.causal_agent }}
+                    </p>
+                    {% endif %}
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 2.2rem; font-weight: 800; color: var(--primary-color);" title="High statistical alignment with reference dataset; not a guarantee of field infallibility.">
+                        {{ record.confidence | format_confidence }}
+                    </span>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Calibrated Model Confidence</p>
+                </div>
+            </div>
+            {% if record.confidence > 99.9 %}
+            <div style="margin-top: 0.5rem; background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 4px; padding: 0.4rem 0.6rem;">
+                <p style="font-size: 0.75rem; color: #2e7d32; margin: 0;">
+                    ℹ️ <em>Very high model confidence (&gt;99.9%) denotes high mathematical alignment with reference training leaf patterns. It is an algorithmic classifier output, not a guarantee of absolute real-world field infallibility.</em>
+                </p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Defensible Agronomic Vulnerability & Yield Risk -->
+        <div class="card">
+            <h3 style="color: var(--primary-color); margin-bottom: 0.75rem;">📊 Agronomic Vulnerability &amp; Yield Risk</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--primary-light); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                <div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Vulnerability Index (AVI)</p>
+                    <h3 style="color: var(--danger-color);">{{ record.yield_impact_pct }} / 100</h3>
+                </div>
+                <div>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Qualitative Risk Category</p>
+                    <h4 style="color: #1b5e20;">{{ record.yield_risk_level }}</h4>
+                </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+                <strong>Potential Vulnerability Band:</strong> {{ record.estimated_yield_loss_range }}
+            </p>
+
+            <!-- AVI Formula & Component Breakdown -->
+            <details style="background: #fafafa; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.75rem; margin-bottom: 0.75rem;">
+                <summary style="font-weight: 600; color: var(--primary-color); cursor: pointer; font-size: 0.85rem;">
+                    🔍 View AVI Formula &amp; Mathematical Calculation Breakdown
+                </summary>
+                <div style="margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+                    <p style="margin-bottom: 0.5rem; font-family: monospace; background: #fff; padding: 0.35rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                        <strong>AVI Formula:</strong> (Pathogen_Severity_Potential &times; Stage_Multiplier) + Microclimate_Stress + Management_Mitigation
+                    </p>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.5rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #e0e0e0; text-align: left;">
+                                <th style="padding: 4px 6px;">Component</th>
+                                <th style="padding: 4px 6px;">Evaluation Basis</th>
+                                <th style="padding: 4px 6px;">Model Factor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 4px 6px;"><strong>Pathogen Severity (P_base)</strong></td>
+                                <td style="padding: 4px 6px;">{{ record.disease_status }} (scaled by confidence)</td>
+                                <td style="padding: 4px 6px; color: var(--text-primary); font-weight: 600;">{{ record.disease_status }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px 6px;"><strong>Phenological Stage (M_stage)</strong></td>
+                                <td style="padding: 4px 6px;">{{ record.growth_stage }} stage susceptibility</td>
+                                <td style="padding: 4px 6px; color: var(--text-primary); font-weight: 600;">{{ record.growth_stage }}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px 6px;"><strong>Microclimate Stress (S_env)</strong></td>
+                                <td style="padding: 4px 6px;">Temp: {{ record.temperature }}&deg;C | Rainfall: {{ record.rainfall }}mm</td>
+                                <td style="padding: 4px 6px; color: var(--text-primary); font-weight: 600;">Thermal / Moisture balance</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px 6px;"><strong>Management Factor (M_mitig)</strong></td>
+                                <td style="padding: 4px 6px;">Irrigation: {{ record.irrigation }} | Fertilizer: {{ record.fertilizer }}</td>
+                                <td style="padding: 4px 6px; color: var(--text-primary); font-weight: 600;">Canopy wetting mitigation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid #e0e0e0;">
+                        <strong>Validated Risk Thresholds (0 - 100):</strong>
+                        <ul style="margin: 0.25rem 0 0 1.2rem; font-size: 0.78rem;">
+                            <li><strong>&lt; 8.0:</strong> Minimal Vulnerability (Low Risk, &lt;5% potential loss)</li>
+                            <li><strong>8.0 &ndash; 21.9:</strong> Moderate Vulnerability (Active Monitoring, 8%&ndash;18% potential loss)</li>
+                            <li><strong>22.0 &ndash; 41.9:</strong> High Vulnerability (Targeted Intervention, 20%&ndash;38% potential loss)</li>
+                            <li><strong>&ge; 42.0:</strong> Severe Vulnerability (Urgent Crop Protection, &gt;40% potential loss)</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+
+            <p style="font-size: 0.78rem; color: #78909c; margin: 0; line-height: 1.4;">
+                <em>Note: Agronomic Vulnerability Index (AVI) is a computational decision-support index based on foliar pathology severity, phenological sink timing, and microclimatic stress. It is not an empirical harvest loss measurement.</em>
+            </p>
+        </div>
+
+        <!-- Decision Support Advice -->
+        <div class="card">
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🛡️ Decision Support Guidance</h3>
+            
+            {% if record.decision_support.immediate_actions %}
+            <h4 style="color: var(--danger-color); font-size: 0.95rem; margin-top: 0.5rem;">Immediate Action Guidelines</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.9rem; margin-bottom: 1rem;">
+                {% for action in record.decision_support.immediate_actions %}
+                <li>{{ action }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if record.decision_support.cultural_practices %}
+            <h4 style="color: var(--primary-hover); font-size: 0.95rem; margin-top: 0.5rem;">Cultural Sanitation &amp; Management</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.9rem; margin-bottom: 1rem;">
+                {% for practice in record.decision_support.cultural_practices %}
+                <li>{{ practice }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if record.decision_support.nutrient_guidance %}
+            <h4 style="color: var(--accent-color); font-size: 0.95rem; margin-top: 0.5rem;">Nutrient &amp; Crop Vigor Guidance</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.9rem; margin-bottom: 1rem;">
+                {% for item in record.decision_support.nutrient_guidance %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <!-- Environmental & Irrigation Recommendations -->
+            {% if record.decision_support.environmental_and_irrigation %}
+            <h4 style="color: #00796b; font-size: 0.95rem; margin-top: 1rem;">🌦️ Environmental &amp; Irrigation Management</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.88rem; margin-bottom: 1rem; color: #004d40;">
+                {% for env_item in record.decision_support.environmental_and_irrigation %}
+                <li>{{ env_item }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <!-- Growth-Stage-Specific Advice -->
+            {% if record.decision_support.growth_stage_advice %}
+            <h4 style="color: #f57f17; font-size: 0.95rem; margin-top: 1rem;">🌱 Phenological Growth Stage Actions</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.88rem; margin-bottom: 1rem; color: #e65100;">
+                {% for stage_item in record.decision_support.growth_stage_advice %}
+                <li>{{ stage_item }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <!-- Follow-up Monitoring Guidance -->
+            {% if record.decision_support.follow_up_monitoring %}
+            <h4 style="color: #303f9f; font-size: 0.95rem; margin-top: 1rem;">📅 Longitudinal Follow-Up &amp; Field Monitoring</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.88rem; margin-bottom: 1rem; color: #1a237e;">
+                {% for mon_item in record.decision_support.follow_up_monitoring %}
+                <li>{{ mon_item }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <!-- Chemical Safety & PPE Notice (where chemical guidance exists) -->
+            {% if record.decision_support.chemical_guidance and record.decision_support.chemical_guidance.safety_and_ppe %}
+            <div style="background: #fafafa; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.85rem; margin-top: 1rem;">
+                <h5 style="color: #c62828; margin-bottom: 0.35rem; font-size: 0.85rem;">⚠️ Applicator Safety &amp; PPE Protocol</h5>
+                <p style="font-size: 0.8rem; color: #424242; margin-bottom: 0.4rem;">
+                    {{ record.decision_support.chemical_guidance.safety_and_ppe }}
+                </p>
+                <small style="font-size: 0.75rem; color: #616161; display: block;">
+                    {{ record.decision_support.chemical_guidance.label_compliance }}
+                </small>
+            </div>
+            {% endif %}
+
+            <!-- Extension Escalation Triggers -->
+            {% if record.decision_support.extension_escalation %}
+            <h4 style="color: #455a64; font-size: 0.9rem; margin-top: 1rem;">When to Consult an Agricultural Extension Officer</h4>
+            <ul style="padding-left: 1.2rem; font-size: 0.85rem; color: #546e7a;">
+                {% for trig in record.decision_support.extension_escalation %}
+                <li>{{ trig }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <p style="margin-top: 1.2rem; font-size: 0.75rem; color: var(--text-secondary); font-style: italic; border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+                {{ record.decision_support.notice }}
+            </p>
+        </div>
+
+        {% if record.blockchain_block_index is not none %}
+        <div class="card" style="background: #f1f8e9; border-left: 4px solid var(--primary-color);">
+            <h4 style="color: var(--primary-color); margin-bottom: 0.4rem;">🔒 Cryptographic Ledger Provenance</h4>
+            <p style="font-size: 0.85rem; margin-bottom: 0.25rem;">
+                <strong>Ledger Block Index:</strong> #{{ record.blockchain_block_index }}
+            </p>
+            <p style="font-size: 0.8rem; font-family: monospace; word-break: break-all; color: #33691e; margin: 0;">
+                <strong>SHA-256 Hash:</strong> {{ record.blockchain_hash }}
+            </p>
+            <div style="margin-top: 0.5rem;">
+                <a href="/blockchain" style="font-size: 0.8rem; color: var(--primary-color); font-weight: 600;">View in Cryptographic Audit Ledger &rarr;</a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if record.expert_notes %}
+        <div class="card" style="background: #fff8e1; border-left: 4px solid #f57f17;">
+            <h4 style="color: #e65100; margin-bottom: 0.4rem;">👨‍🌾 Verified Agronomist Review</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0.25rem;">{{ record.expert_notes }}</p>
+            <small style="color: var(--text-secondary);">Reviewed by <strong>{{ record.expert_reviewed_by }}</strong> at {{ record.reviewed_at }}</small>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

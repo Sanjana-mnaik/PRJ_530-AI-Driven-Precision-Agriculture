@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — Crop Analysis{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">New Precision Crop Analysis</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+        Capture a real-time plant leaf photograph with your device camera or upload an existing image to run disease classification and yield risk evaluation.
+    </p>
+
+    <div id="status-message-box" style="display: none; margin-bottom: 1.5rem;"></div>
+
+    <form id="crop-analysis-form" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" id="analysis-csrf-token" value="{{ csrf_token }}">
+        <!-- Input Mode Selector Tabs -->
+        <h3 style="font-size: 1.1rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 0.4rem; margin-bottom: 1rem;">
+            1. Crop Leaf Photograph Source
+        </h3>
+
+        <div class="input-mode-tabs">
+            <button type="button" class="tab-btn active" id="tab-upload-btn">📁 File Upload</button>
+            <button type="button" class="tab-btn" id="tab-camera-btn">📷 Live Camera Capture</button>
+        </div>
+
+        <!-- Mode A: File Upload Zone -->
+        <div id="upload-panel">
+            <div class="upload-zone" id="upload-drop-zone">
+                <span style="font-size: 2.5rem;">📸</span>
+                <h4 style="margin-top: 0.5rem;">Click or Drag & Drop Crop Image Here</h4>
+                <p>Supported formats: JPG, JPEG, PNG, WEBP (Max 16 MB)</p>
+                <input type="file" id="crop-image-input" name="image" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                <center><img id="image-preview" alt="Selected Crop Preview"></center>
+            </div>
+        </div>
+
+        <!-- Mode B: Real-Time Camera Box -->
+        <div id="camera-panel" style="display: none;">
+            <div class="camera-box">
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    Position the real plant leaf clearly in the viewfinder with adequate lighting.
+                </p>
+
+                <div id="camera-error" class="alert alert-danger" style="display: none; text-align: left;"></div>
+
+                <video id="camera-stream" autoplay playsinline></video>
+                <canvas id="camera-canvas" style="display: none;"></canvas>
+
+                <center>
+                    <img id="camera-preview" style="display: none; max-width: 250px; max-height: 250px; border-radius: 6px; margin-top: 0.75rem; box-shadow: var(--shadow);" alt="Captured Leaf Snapshot">
+                </center>
+
+                <div class="camera-controls">
+                    <button type="button" id="start-camera-btn" class="btn" style="background: var(--primary-color);">
+                        🎥 Start Camera
+                    </button>
+                    <button type="button" id="capture-photo-btn" class="btn" style="background: #e65100; display: none;">
+                        📸 Snap Leaf Photo
+                    </button>
+                    <button type="button" id="retake-photo-btn" class="btn btn-secondary" style="display: none;">
+                        🔄 Retake Photo
+                    </button>
+                    <button type="button" id="stop-camera-btn" class="btn btn-secondary" style="display: none;">
+                        ⏹️ Stop Camera
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agricultural Inputs Section -->
+        <h3 style="font-size: 1.1rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 0.4rem; margin-bottom: 1rem; margin-top: 2rem;">
+            2. Field & Environmental Parameters
+        </h3>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="crop_type">Crop Type</label>
+                <select name="crop_type" id="crop_type" required>
+                    <option value="Tomato">Tomato</option>
+                    <option value="Potato">Potato</option>
+                    <option value="Corn">Corn (Maize)</option>
+                    <option value="Grape">Grape</option>
+                    <option value="Chili / Pepper">Chili / Pepper</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="growth_stage">Phenological Growth Stage</label>
+                <select name="growth_stage" id="growth_stage" required>
+                    <option value="Vegetative Stage">Vegetative Stage</option>
+                    <option value="Flowering Stage">Flowering Stage</option>
+                    <option value="Fruiting / Maturation Stage">Fruiting / Maturation Stage</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="soil_type">Soil Category</label>
+                <select name="soil_type" id="soil_type">
+                    <option value="Loam Soil">Loam Soil</option>
+                    <option value="Clay Soil">Clay Soil</option>
+                    <option value="Sandy Soil">Sandy Soil</option>
+                    <option value="Black Cotton Soil">Black Cotton Soil</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="temperature">Ambient Temperature (°C)</label>
+                <input type="number" step="0.1" name="temperature" id="temperature" value="26.5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rainfall">Monthly Moisture / Rainfall (mm)</label>
+                <input type="number" step="1" name="rainfall" id="rainfall" value="110" required>
+            </div>
+
+            <div class="form-group">
+                <label for="irrigation">Irrigation Method</label>
+                <select name="irrigation" id="irrigation">
+                    <option value="Drip Irrigation">Drip Irrigation</option>
+                    <option value="Sprinkler System">Sprinkler System</option>
+                    <option value="Surface Flood Irrigation">Surface Flood Irrigation</option>
+                    <option value="Rainfed">Rainfed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fertilizer">Nutrient Management</label>
+                <select name="fertilizer" id="fertilizer">
+                    <option value="Balanced NPK (19-19-19)">Balanced NPK (19-19-19)</option>
+                    <option value="High Nitrogen Organic">High Nitrogen Organic</option>
+                    <option value="Potash Enriched">Potash Enriched</option>
+                    <option value="Unfertilized">Unfertilized</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: right;">
+            <button type="submit" id="submit-analysis-btn" class="btn" style="padding: 0.85rem 2.5rem; font-size: 1rem;">
+                Run Precision Analysis
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

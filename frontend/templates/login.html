@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — Secure Login{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 480px; margin: 2rem auto;">
+    <h2 style="color: var(--primary-color); margin-bottom: 0.5rem; text-align: center;">Account Login</h2>
+    <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem;">
+        Sign in to access your crop monitoring records and historical diagnoses.
+    </p>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="username">Username or Email</label>
+            <input type="text" id="username" name="username" placeholder="e.g. farmer or user@example.com" required autofocus>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; font-size: 1rem; padding: 0.85rem;">
+            Sign In
+        </button>
+    </form>
+
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+        Don't have an account? <a href="/register" style="color: var(--primary-color); font-weight: 600;">Register here</a>
+    </div>
+
+    <div style="margin-top: 1rem; background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 6px; padding: 0.75rem; font-size: 0.85rem; color: #2e7d32;">
+        <strong>Default Test Credentials:</strong><br>
+        • Farmer: <code>farmer</code> / <code>Farmer@123</code><br>
+        • Agronomist: <code>agronomist</code> / <code>Expert@123</code><br>
+        • Administrator: <code>admin</code> / <code>Admin@123</code>
+    </div>
+</div>
+{% endblock %}

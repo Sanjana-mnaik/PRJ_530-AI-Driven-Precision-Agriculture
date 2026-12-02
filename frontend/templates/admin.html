@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — System Administration & Security Console{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-light); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+        <div>
+            <h2 style="color: var(--primary-color); margin-bottom: 0.25rem;">Administrator Management Console</h2>
+            <p style="color: var(--text-secondary);">System statistics, user access governance, and security audit log.</p>
+        </div>
+        <div>
+            <span class="badge {% if bc_status.is_valid %}badge-success{% else %}badge-danger{% endif %}">
+                Cryptographic Ledger: {% if bc_status.is_valid %}VERIFIED INTEGRITY{% else %}CORRUPTED{% endif %}
+            </span>
+        </div>
+    </div>
+
+    <!-- System Stats -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+        <div style="background: #e8f5e9; padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+            <div style="font-size: 0.85rem; color: #2e7d32; font-weight: 600;">TOTAL ANALYSES</div>
+            <div style="font-size: 1.8rem; font-weight: 700; color: #1b5e20;">{{ stats.total_analyses }}</div>
+        </div>
+        <div style="background: #e3f2fd; padding: 1.25rem; border-radius: 8px; border-left: 4px solid #1976d2;">
+            <div style="font-size: 0.85rem; color: #1565c0; font-weight: 600;">REGISTERED USERS</div>
+            <div style="font-size: 1.8rem; font-weight: 700; color: #0d47a1;">{{ users|length }}</div>
+        </div>
+        <div style="background: #fff3e0; padding: 1.25rem; border-radius: 8px; border-left: 4px solid #f57c00;">
+            <div style="font-size: 0.85rem; color: #e65100; font-weight: 600;">FIELD HEALTH RATIO</div>
+            <div style="font-size: 1.8rem; font-weight: 700; color: #bf360c;">{{ stats.healthy_pct }}%</div>
+        </div>
+        <div style="background: #f3e5f5; padding: 1.25rem; border-radius: 8px; border-left: 4px solid #7b1fa2;">
+            <div style="font-size: 0.85rem; color: #6a1b9a; font-weight: 600;">BLOCKCHAIN STATUS</div>
+            <div style="font-size: 1.2rem; font-weight: 700; color: #4a148c; margin-top: 0.4rem;">
+                {{ bc_status.total_blocks if bc_status.is_valid else 'Alert' }} Blocks
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Section -->
+    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">User Access Control & Roles</h3>
+    <div class="table-responsive" style="margin-bottom: 2.5rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Assigned Role</th>
+                    <th>Registered</th>
+                    <th>Role Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td><strong>{{ u.full_name }}</strong></td>
+                    <td><code>{{ u.username }}</code></td>
+                    <td>{{ u.email }}</td>
+                    <td>
+                        <span class="badge {% if u.role == 'admin' %}badge-danger{% elif u.role == 'agronomist' %}badge-warning{% else %}badge-success{% endif %}">
+                            {{ u.role }}
+                        </span>
+                    </td>
+                    <td><small>{{ u.created_at }}</small></td>
+                    <td>
+                        <form style="display: inline-flex; gap: 0.5rem;" onsubmit="updateUserRole(event, '{{ u.id }}')">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <select name="role" style="padding: 0.25rem 0.5rem; font-size: 0.85rem;">
+                                <option value="farmer" {% if u.role == 'farmer' %}selected{% endif %}>Farmer</option>
+                                <option value="agronomist" {% if u.role == 'agronomist' %}selected{% endif %}>Agronomist</option>
+                                <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Admin</option>
+                            </select>
+                            <button type="submit" class="btn" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Audit Logs Section -->
+    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Security & Operational Audit Trail</h3>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>User</th>
+                    <th>IP Address</th>
+                    <th>Event Code</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td><small>{{ log.timestamp }}</small></td>
+                    <td><strong>{{ log.username or 'system' }}</strong></td>
+                    <td><code>{{ log.ip_address }}</code></td>
+                    <td>
+                        <span class="badge {% if 'FAILED' in log.event_type or 'SECURITY' in log.event_type %}badge-danger{% elif 'ROLE' in log.event_type %}badge-warning{% else %}badge-success{% endif %}">
+                            {{ log.event_type }}
+                        </span>
+                    </td>
+                    <td>{{ log.details }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function updateUserRole(event, userId) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+    
+    try {
+        const resp = await fetch(`/api/admin/users/${userId}/role`, {
+            method: 'POST',
+            body: formData
+        });
+        const data = await resp.json();
+        if (resp.ok && data.success) {
+            alert("Role updated successfully!");
+            window.location.reload();
+        } else {
+            alert("Failed to update role: " + (data.error || data.message));
+        }
+    } catch (e) {
+        alert("Network error: " + e.message);
+    }
+}
+</script>
+{% endblock %}

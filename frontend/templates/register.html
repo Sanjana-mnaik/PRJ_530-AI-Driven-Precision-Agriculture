@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}KrishiAI — Farmer Registration{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 520px; margin: 2rem auto;">
+    <h2 style="color: var(--primary-color); margin-bottom: 0.5rem; text-align: center;">Create Farmer / Expert Account</h2>
+    <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem;">
+        Register to monitor crop health, track historical yields, and consult verified agronomist guidance.
+    </p>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/register">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name" placeholder="e.g. Ramesh Patel" required autofocus>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="username">Username (3-25 alphanumeric characters)</label>
+            <input type="text" id="username" name="username" placeholder="e.g. ramesh_farmer" pattern="[a-zA-Z0-9_]{3,25}" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g. ramesh@farm.example" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="password">Password (Minimum 6 characters)</label>
+            <input type="password" id="password" name="password" minlength="6" placeholder="Choose a secure password" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="role">User Role</label>
+            <select name="role" id="role">
+                <option value="farmer">Farmer (Crop Monitoring & Yield Support)</option>
+                <option value="agronomist">Agronomist (Expert Review & Prescription)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; font-size: 1rem; padding: 0.85rem;">
+            Complete Registration
+        </button>
+    </form>
+
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+        Already registered? <a href="/login" style="color: var(--primary-color); font-weight: 600;">Sign in here</a>
+    </div>
+</div>
+{% endblock %}
