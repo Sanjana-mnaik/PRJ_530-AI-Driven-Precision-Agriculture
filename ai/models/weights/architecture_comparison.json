@@ -1,0 +1,10 @@
+{
+  "MobileNetV2 (Transfer Learning)": {
+    "parameter_count": 2388872,
+    "avg_latency_ms": 94.94
+  },
+  "Custom ConvNet (Baseline CNN)": {
+    "parameter_count": 423304,
+    "avg_latency_ms": 22.18
+  }
+}

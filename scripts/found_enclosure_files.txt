@@ -1,0 +1,120 @@
+c:\PRJ-530\scratch_test_ncdte.docx
+c:\PRJ-530\apendixC\acceptance mail proof.png
+c:\PRJ-530\documentation\conference-template-a4.docx
+c:\PRJ-530\external_datasets\plantdoc\images\test\Tomato Early blight leaf\039b47d574bc4bb8a14259a1cd96a741.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\test\Tomato leaf\main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Bell_pepper leaf\14ec45.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Bell_pepper leaf\b085c28357a5f7839c2dcf582acc9e52.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Corn rust leaf\36687400253_a227c2ca28_b.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Potato leaf early blight\1024px-Phytophthora_infestans_potato_%27Dor%C3%A9%27%2C_aardappelziekte_Dor%C3%A9.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Potato leaf early blight\14321627273_58d893c3e2_potato-plant.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Potato leaf late blight\14321627273_58d893c3e2_b.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Potato leaf late blight\6a00d8341c4fe353ef011571354632970c-800wi.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Potato leaf late blight\b3a52d4eda0deedc34260c4dee847a5b.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Potato leaf late blight\Late-blight-on-leaf-email.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Potato leaf late blight\Late_blight_on_potato_leaf_3-58bcf5055f9b58af5c27bf74.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Tomato Early blight leaf\20080526-_DSC4211.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Tomato Early blight leaf\early%20blight%20%284%29.jpg_itok_gfK5C193.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Tomato Early blight leaf\MPC105550.jpg.rendition.largest.ss.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Tomato leaf\9bfac1dea7f401e3b379dab33f535bb4.jpg
+c:\PRJ-530\external_datasets\plantdoc\images\train\Tomato leaf late blight\late-blight-TomC2-10.jpg
+c:\PRJ-530\FINALREPORT\KRISHIAI_PART_C_REFERENCES_APPENDIX_A_CORRECTED.docx
+c:\PRJ-530\FINALREPORT\KRISHIAI_PART_C_REFERENCES_APPENDIX_A_CORRECTED.pdf
+c:\PRJ-530\FINALREPORT\~$ISHIAI_PART_C_REFERENCES_APPENDIX_A_CORRECTED.docx
+c:\PRJ-530\p\conference-template-a4.docx
+c:\PRJ-530\paper\conference-template-a4.docx
+c:\PRJ-530\research_figures\fig_conference_acceptance.png
+c:\PRJ-530\research_figures\fig_plagiarism_report.png
+c:\PRJ-530\scripts\friend_appendix.txt
+c:\PRJ-530\scripts\friend_appendix_full.txt
+c:\PRJ-530\uploads\00a00e1bca8e47b08c3aebf75c36a415_real_Tomato___Early_blight_train_0009.jpg
+c:\PRJ-530\uploads\03645cd232dc45ddac1888a8f1ceeeab_real_Potato___Late_blight_train_0100.jpg
+c:\PRJ-530\uploads\0429d6cc199f4ac79f2d39ce726e1924_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\04aac226c4204f4caa2489df19799f7b_real_Potato___healthy_train_0008.jpg
+c:\PRJ-530\uploads\082b591f1b6c416faecfef72616065dd_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\092b7f1982c3423eb20f8bd1471e1ad2_Screenshot_2026-10-18_190509.png
+c:\PRJ-530\uploads\0a10269a0c104b85891fed4215c3c924_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\0a7037cde648452cbc405c6be6effaad_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\0c18a948191449769cddc783b45f5e45_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\0ea48732b3ee4ff69555c38a35b60431_Late_Blight_103.jpg
+c:\PRJ-530\uploads\13ee2673b0cc4b48bb8f5709289981d9_Screenshot_2026-10-18_185600.png
+c:\PRJ-530\uploads\199852556bb0432fb1c2a8aea5f8be4d_real_Potato___Early_blight_train_0047.jpg
+c:\PRJ-530\uploads\1ac3d4e456cd41c987e42f82ed64d9e5_real_Tomato___healthy_train_0007.jpg
+c:\PRJ-530\uploads\1b35dfbb77ae4e0eabcdc37799790af7_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\1c173d030290474f8a1d32c29454ef97_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\1c383655a1d54d06971a68b5c69dac57_real_Potato___healthy_train_0077.jpg
+c:\PRJ-530\uploads\1df09862b5084c27b751371e8a282054_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\23c73f92250e4fc39b30856729c3ce75_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\2779f568aabb429d8ce2d643ce211bc4_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\27ca9f7669ac494185552507ddefc65b_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\2fc2aac3a9b14809994f96fe67b3e341_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\2fdc1a13145a4d298f8984c35f87b55e_real_Potato___Late_blight_test_0015.jpg
+c:\PRJ-530\uploads\32c4a2c46347419085399791cc03ea72_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\34d1c7e37ba14e19b353668c3f24a058_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\3b6d3a31fe894a6cb317d8f712c3400b_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\3b8d61e60dc84fd6b95fec39aebf340e_real_Potato___healthy_train_0007.jpg
+c:\PRJ-530\uploads\408b8ae4230f41d6861bc3cacf242400_Late_Blight_104.jpg
+c:\PRJ-530\uploads\4586cc212b554886b1eb23ff274615ac_Screenshot_2026-10-18_185534.png
+c:\PRJ-530\uploads\470284c4871946f98ca809edd33bd3c0_Early_Blight_102.jpg
+c:\PRJ-530\uploads\4e08be44c456452f82b8e5b69b954ac0_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\4eabc7bf4c194b2581866269263c8197_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\4eae3d123f6643d0b109e3c2965d3f26_real_Tomato___Early_blight_train_0096.jpg
+c:\PRJ-530\uploads\5669300aa02c4aeaa4e0ebc776b0236f_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\57b1ae47f2e24d97879d42f1cc2f0847_Corn___Common_rust_val_1.jpg
+c:\PRJ-530\uploads\5dc4a134b2fe4e01bb756a97d37f4a76_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\653e997d6c704c29a00c69f1396e62f4_Healthy_102.jpg
+c:\PRJ-530\uploads\688f967f61f144ad9fe4c30eb3ecc507_real_Tomato___Early_blight_train_0090.jpg
+c:\PRJ-530\uploads\692c9821f5174b3fa711508bb6838c33_Screenshot_2026-10-23_172745.png
+c:\PRJ-530\uploads\6b3d21b942054e89bec45a8e4fb01469_Screenshot_2026-10-18_190249.png
+c:\PRJ-530\uploads\6cdee112cdbc4f60831970a163635396_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\70ebe3084cab4d46aec4fffec6949449_Screenshot_2026-10-18_185915.png
+c:\PRJ-530\uploads\745ea00d64ac4abcbdd1749a76fc4812_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\78e26c102b4b40c59657a4ee6b271967_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\867cb7ee5d89447cb648d5622b360c2d_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\8d564179e0b549aea12c412b3c51b9bd_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\8f24495289c1469b9affc93a517c1f8b_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\9440678e3ac4453c8562ede7ee3fefc3_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\97c93b5d58544c5c9215671a2c3499fd_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\99992bacfacb4f2fafef9cfc38cedce0_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\9a0055e533fc46689d7dd9a2ab0e4e8e_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\9a2773c964504b0b85ac1132aae4f766_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\a28b2104c3294529b86699668d59b116_Healthy_105.jpg
+c:\PRJ-530\uploads\a5b811fd1bd04f2ebeb2fd40650c395f_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\a7fe123e153c4eeebdc95d607d22a726_Screenshot_2026-10-18_185915.png
+c:\PRJ-530\uploads\aa4bc1511e994abc817a4e73ae664332_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\ab03b4068a1646eeb109bb99e2c1a67e_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\ab99013ea3fc4b62a9709180d639a87d_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\abe6bce0496546f193cc8c405cb15784_Screenshot_2026-10-23_200743.png
+c:\PRJ-530\uploads\ac584c41637549229128ad00364c4f19_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\b2928ef432ed40138e17c3b0afab510b_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\b2b51163c1a14d55a7b020f33cc221a5_real_Tomato___healthy_train_0013.jpg
+c:\PRJ-530\uploads\b4aab84d0fbc4814808403f6f4cb915b_Screenshot_2026-10-23_214847.png
+c:\PRJ-530\uploads\b70d0a3c6c464205b126fdfbe0604c59_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\b73f81fc44264e5ea2a7cfbd275ba880_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\b753bf20237c40d593ee0c6526ddd49d_real_Pepper___healthy_train_0058.jpg
+c:\PRJ-530\uploads\b8ea0e6879e048d9b48ea397c4517eb8_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\babc24f794a74277b57361d87b1077d3_Late_Blight_105.jpg
+c:\PRJ-530\uploads\c25b3b3d2b0740b383ebb8c950701d56_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\c2b2df670bbf466f8f0fcc50d3ec221e_real_Grape___Leaf_blight_train_0007.jpg
+c:\PRJ-530\uploads\c3124bd9248e459a95734df4a2d0fbbb_real_Tomato___Early_blight_train_0007.jpg
+c:\PRJ-530\uploads\c3ca1c2d738d494682b979d9d256e33c_Early_Blight_105.jpg
+c:\PRJ-530\uploads\d074803120ec46a4bd728d3ae3bc2c87_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\d0b1c44dcfe34521a05835c7105144a0_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\d4e232c341e24633acd1d87b10eeda0c_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\d6d8d4d25de54fe0ba81ac44e17b3fe5_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\d7116229845a466b94c350f2839f50b0_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\d732e32864934e83a1165c2c49db6372_tomato_selected_as_corn.jpg
+c:\PRJ-530\uploads\d913aa74a88a48c2bf138a3357b84b18_real_Corn___Common_rust_train_0053.jpg
+c:\PRJ-530\uploads\d99e924faf0245c8ac13a11feef2eb49_Screenshot_2026-10-18_190342.png
+c:\PRJ-530\uploads\db9d7980145c40d086f2b78e941aaa01_Screenshot_2026-10-18_190642.png
+c:\PRJ-530\uploads\def9304fde744e9bb12321832abc1926_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\e146ec4a7805470c8ef643613585edf1_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\e2c30e4c823b4be38d7f05ad231c86d3_Screenshot_2026-10-23_214654.png
+c:\PRJ-530\uploads\e5624bfe8fad47c597706c58d5ea7c12_camera_leaf_capture.jpg
+c:\PRJ-530\uploads\ed6baa9e3494423ea3af7cd5c1671248_real_Grape___Esca_train_0003.jpg
+c:\PRJ-530\uploads\edd0338c0e724fc8af00688c201a84db_real_Corn___Common_rust_train_0001.jpg
+c:\PRJ-530\uploads\efdf793d482d4b78a1ccfeff35c2a682_real_Potato___Late_blight_train_0022.jpg
+c:\PRJ-530\uploads\f24afc0c1a6643f0af4f74b169fce40a_Screenshot_2026-10-23_214847.png
+c:\PRJ-530\uploads\f7589ea989c2434b90050a02b4d0892f_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\f860c005d984487abc0afc4744f26c8d_test_tomato_leaf.jpg
+c:\PRJ-530\uploads\fca26548879e4b6e8cfe40f8c19919bb_Screenshot_2026-10-18_185647.png

@@ -1,0 +1,168 @@
+EL[199] <p> (style=Normal):
+In conclusion, KrishiAI delivers a clinically governed, academically grounded, and production-tested precision agriculture platform. By bridging the fundamental divide between laboratory deep learning and real-world agricultural conditions, the platform equips smallholder farmers with rapid, reliable, and auditable diagnostic guidance, safeguarding crop yields and advancing United Nations Sustainable Development Goals 2, 9, 12, and 13.
+
+EL[200] <p> (style=Heading 1):
+REFERENCES
+
+EL[201] <p> (style=Normal):
+1. Mohanty, S.P., Hughes, D.P. and Salathé, M. (2016) 'Using deep learning for image-based plant disease detection', Frontiers in Plant Science, Vol. 7, Article 1419, pp. 1-10.
+
+EL[202] <p> (style=Normal):
+2. Hughes, D.P. and Salathé, M. (2015) 'An open access repository of labeled images of plant disease conditions for computer vision', arXiv preprint arXiv:1511.08060, pp. 1-8.
+
+EL[203] <p> (style=Normal):
+3. Howard, A.G., Zhu, M., Chen, B., Kalenichenko, D., Wang, W., Weyand, T., Andreetto, M. and Adam, H. (2017) 'MobileNets: Efficient convolutional neural networks for mobile vision applications', arXiv preprint arXiv:1704.04861, pp. 1-9.
+
+EL[204] <p> (style=Normal):
+4. Sandler, M., Howard, A., Zhu, M., Zhmoginov, A. and Chen, L.C. (2018) 'MobileNetV2: Inverted residuals and linear bottlenecks', Proceedings of IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 4510-4520.
+
+EL[205] <p> (style=Normal):
+5. Singh, D., Jain, N., Jain, P., Kayal, P., Kumawat, S. and Batra, N. (2019) 'PlantDoc: A dataset for plant disease detection in the wild', Proceedings of the 7th ACM IKDD CoDS and 25th COMAD, pp. 249-253.
+
+EL[206] <p> (style=Normal):
+6. Guo, C., Pleiss, G., Sun, Y. and Weinberger, K.Q. (2017) 'On calibration of modern neural networks', Proceedings of the 34th International Conference on Machine Learning (ICML), PMLR, Vol. 70, pp. 1321-1330.
+
+EL[207] <p> (style=Normal):
+7. Lakshminarayanan, B., Pritzel, A. and Blundell, C. (2017) 'Simple and scalable predictive uncertainty estimation using deep ensembles', Advances in Neural Information Processing Systems (NeurIPS), Vol. 30, pp. 6402-6413.
+
+EL[208] <p> (style=Normal):
+8. Hendrycks, D. and Gimpel, K. (2017) 'A baseline for detecting misclassified and out-of-distribution examples in neural networks', Proceedings of International Conference on Learning Representations (ICLR), pp. 1-12.
+
+EL[209] <p> (style=Normal):
+9. Eastlake, D. and Jones, P. (2001) 'US Secure Hash Algorithm 1 and SHA-256 (RFC 3174)', Internet Engineering Task Force (IETF) RFC, pp. 1-22.
+
+EL[210] <p> (style=Normal):
+10. Nakamoto, S. (2008) 'Bitcoin: A peer-to-peer electronic cash system', Decentralized Business Review, pp. 1-9.
+
+EL[211] <p> (style=Normal):
+11. Food and Agriculture Organization (FAO) (2021) 'The state of food and agriculture: Making agrifood systems more resilient to shocks and stresses', FAO Agriculture Series, Rome, pp. 1-180.
+
+EL[212] <p> (style=Normal):
+12. Indian Council of Agricultural Research (ICAR) (2022) 'Handbook of agriculture: Facts and figures for farmers, students and all interested in farming', Directorate of Knowledge Management in Agriculture, New Delhi, pp. 1-420.
+
+EL[213] <p> (style=Normal):
+13. Sanjana, M.N., Arivarasan, S. and DeepMind Team (2026) 'KrishiAI: AI-Driven Precision Agriculture System for Crop Health Monitoring and Foliar Pathology Diagnosis', GitHub Repository, Vol. 1, No. 1, pp. 1-15. Available at: https://github.com/PRJ-530/KrishiAI.
+
+EL[214] <p> (style=Heading 1):
+APPENDIX-A
+PSEUDOCODE
+
+EL[215] <p> (style=Normal):
+A.1 Multi-Stage Pre-Inference Vision Validation Algorithm
+
+EL[216] <p> (style=Normal):
+ALGORITHM 1: Multi-Stage Pre-Inference Vision Validation Gateway
+INPUT: Raw input image buffer I_raw
+OUTPUT: Boolean status (VALID / REJECTED), Grayscale tensor I_gray, Rejection Reason
+--------------------------------------------------------------------------------
+1:  (W, H) ← GetDimensions(I_raw)
+2:  IF W < 64 OR H < 64 THEN
+3:      RETURN (REJECTED, null, "Image resolution below 64x64 minimum threshold")
+4:  END IF
+5:  I_gray ← ConvertToGrayscale(I_raw)
+6:  L ← Convolve2D(I_gray, Kernel=[[0, 1, 0], [1, -4, 1], [0, 1, 0]])
+7:  σ²_Laplacian ← Variance(L) / (255.0 * 255.0)
+8:  IF σ²_Laplacian < 0.00015 THEN
+9:      RETURN (REJECTED, null, "Image focus blur detected (variance < 0.00015)")
+10: END IF
+11: I_hsv ← ConvertToHSV(I_raw)
+12: FoliarMask ← (I_hsv.H ∈ [25, 95]) OR (I_hsv.H ∈ [10, 25] AND I_hsv.S > 0.20)
+13: FoliarRatio ← CountNonZero(FoliarMask) / (W * H)
+14: IF FoliarRatio < 0.15 THEN
+15:     RETURN (REJECTED, null, "Insufficient plant foliage detected (< 15%)")
+16: END IF
+17: RETURN (VALID, I_gray, "Validation Passed")
+
+EL[217] <p> (style=Normal):
+A.2 Temperature-Scaled Softmax and Dual Uncertainty Gating
+
+EL[218] <p> (style=Normal):
+ALGORITHM 2: Temperature-Scaled Softmax and Dual Uncertainty Gating
+INPUT: Raw model logit vector z ∈ ℝ^14, Learned temperature T* = 0.9075
+OUTPUT: Calibrated probabilities p̂, Uncertainty flag (CONFIDENT / UNCERTAIN), Top-3 predictions
+--------------------------------------------------------------------------------
+1:  z_scaled ← z / T*
+2:  FOR i = 1 TO 14 DO
+3:      p̂_i ← exp(z_scaled_i) / ∑_{j=1}^{14} exp(z_scaled_j)
+4:  END FOR
+5:  c_AI ← max(p̂)
+6:  k* ← argmax(p̂)
+7:  H_norm ← - (1 / ln(14)) * ∑_{k=1}^{14} p̂_k * ln(max(p̂_k, 1e-12))
+8:  IF c_AI < 0.450 OR H_norm > 0.720 THEN
+9:      UncertaintyStatus ← UNCERTAIN
+10:     AdvisoryNote ← "High prediction uncertainty; secondary agronomist verification required"
+11: ELSE
+12:     UncertaintyStatus ← CONFIDENT
+13:     AdvisoryNote ← "Calibrated diagnostic confidence"
+14: END IF
+15: Top3Candidates ← SortDescending(p̂)[0:3]
+16: RETURN (p̂, k*, c_AI, H_norm, UncertaintyStatus, Top3Candidates)
+
+EL[219] <p> (style=Normal):
+A.3 SHA-256 Hash-Chained Audit Ledger with Proof-of-Work Mining
+
+EL[220] <p> (style=Normal):
+ALGORITHM 3: Local Cryptographic Audit Ledger with Proof-of-Work Nonce Mining
+INPUT: Previous block hash H_prev, Image buffer I_raw, Diagnosis D, Confidence c_AI, AVI_Score
+OUTPUT: Cryptographic block B_new mined and committed to SQLite ledger
+--------------------------------------------------------------------------------
+1:  H_image ← SHA256(I_raw)
+2:  Timestamp ← GetCurrentISO8601Time()
+3:  Nonce ← 0
+4:  BlockData ← Concatenate(H_prev, Timestamp, H_image, D, c_AI, AVI_Score)
+5:  LOOP:
+6:      CandidateHash ← SHA256(BlockData || Nonce)
+7:      IF CandidateHash STARTS WITH "00" THEN
+8:          BREAK LOOP
+9:      END IF
+10:     Nonce ← Nonce + 1
+11: END LOOP
+12: B_new ← {Index: NextIndex(), PrevHash: H_prev, Time: Timestamp, ImgHash: H_image,
+            Diagnosis: D, Conf: c_AI, AVI: AVI_Score, Nonce: Nonce, Hash: CandidateHash,
+            AgronomistSignature: null, Status: "Committed"}
+13: ExecuteSQL("INSERT INTO ledger_blocks VALUES (?)", B_new)
+14: RETURN B_new
+
+EL[221] <p> (style=Heading 1):
+APPENDIX-B
+SCREENSHOTS
+
+EL[222] <p> (style=Normal):
+Figures B.1 through B.8 present full-resolution interface screenshots captured directly from the active, running KrishiAI application. Each screenshot illustrates an integrated subsystem, validating the user workflow, client-side camera streaming, pre-inference validation gating, calibrated diagnostic displays, agronomist reviews, and blockchain audit ledger telemetry.
+
+EL[223] <p> (style=Normal):
+
+
+EL[224] <p> (style=Normal):
+Figure B.1. Application Home / Landing Dashboard Screen
+
+EL[225] <p> (style=Normal):
+Figure B.1 displays the KrishiAI landing dashboard. The interface introduces smallholder farmers and extension agents to the platform's core capabilities, highlighting the verified pathology showcase across 14 target classes, quick-navigation action buttons, and core technical principles including zero synthetic images, edge-friendly MobileNetV2 inference, and tamper-evident audit logging.
+
+EL[226] <p> (style=Normal):
+
+
+EL[227] <p> (style=Normal):
+Figure B.2. In-Browser WebRTC Camera Stream and Image Upload Interface
+
+EL[228] <p> (style=Normal):
+Figure B.2 shows the Crop Analysis input workstation. Users can either activate the live HTML5 WebRTC camera stream with centering foliar guidelines or drag-and-drop a high-resolution leaf image. The panel allows selection of the target crop family and input of growth stage, local temperature, humidity, rainfall, and proactive farm mitigation measures.
+
+EL[229] <p> (style=Normal):
+
+
+EL[230] <p> (style=Normal):
+Figure B.3. Diagnostic Result and Calibrated Confidence Display
+
+EL[231] <p> (style=Normal):
+Figure B.3 illustrates the primary diagnostic output screen. Following MobileNetV2 inference and temperature scaling (T* = 0.9075), the interface renders the identified crop pathology, the calibrated confidence percentage, the Agronomic Vulnerability Index (AVI, 0–100) radial meter with its corresponding risk band (Minimal, Moderate, High, Severe), and top-3 differential diagnostic candidates.
+
+EL[232] <p> (style=Normal):
+
+
+EL[233] <p> (style=Normal):
+Figure B.4. Evidence-Based Agronomic Management Guidance & PPE Safety
+
+EL[234] <p> (style=Normal):
+Figure B.4 captures the actionable agronomic advisory panel. Based on the confirmed pathology and AVI severity band, the system provides structured Integrated Pest Management (IPM) recommendations, distinguishing between cultural sanitation practices, organic biopesticide options, and targeted chemical active ingredients with mandatory Pre-Harvest Interval (PHI) and PPE protective warnings.
+

@@ -1,0 +1,92 @@
+{
+  "candidate_val_accuracy": 99.42693409742121,
+  "candidate_test_accuracy": 98.86,
+  "candidate_macro_f1": 98.85,
+  "candidate_failure_images_accuracy": "7/22 (31.8%)",
+  "candidate_per_class": {
+    "Corn___Common_rust": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Corn___healthy": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Grape___Black_rot": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Grape___Esca": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Grape___Leaf_blight": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Grape___healthy": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Pepper___Bacterial_spot": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Pepper___healthy": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Potato___Early_blight": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 96.0,
+      "f1_score": 97.96
+    },
+    "Potato___Late_blight": {
+      "test_samples": 25,
+      "precision": 96.15,
+      "recall": 100.0,
+      "f1_score": 98.04
+    },
+    "Potato___healthy": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    },
+    "Tomato___Early_blight": {
+      "test_samples": 25,
+      "precision": 89.29,
+      "recall": 100.0,
+      "f1_score": 94.34
+    },
+    "Tomato___Late_blight": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 88.0,
+      "f1_score": 93.62
+    },
+    "Tomato___healthy": {
+      "test_samples": 25,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+P389 (Normal): Figure B.13: Optimizer screen after a completed run on 250 orders from 48 villages
+P390 (Heading 1): APPENDIX-C
+ENCLOSURES
+P391 (Heading 2): 1. Journal Publication / Conference Paper Certificates
+P392 (Normal): A paper based on this project, titled “Last-Mile Delivery Optimization for Rural Pin Codes “has been submitted 2nd International conference on AI-Driven Innovations and Applications 2027 on 23 -10-2026 . At the time of writing, the paper is under review; no acceptance or publication has been received. The proof of submission (the confirmation e-mail or portal page showing the paper ID, title and date) is attached .
+P393 (Normal): 
+P394 (Normal): 
+P395 (Normal): 
+P396 (Heading 2): 2. Achievement / Award Certificates
+P397 (Normal): If the project has resulted in a publication, conference presentation, competition participation, award, or other recognised achievement, the corresponding certificate or supporting document may be included. This enclosure is applicable only when such evidence exists. No publication, award, certificate, or achievement should be claimed without supporting documentation.
+P398 (Heading 2): 3. Similarity Index / Plagiarism Check Report
+P399 (Normal): Asimilarity or plagiarism report may be attached if required by the institution. The report should be generated using the institution-approved plagiarism or similarity-checking system and should follow the department's prescribed submission requirements. Any similarity percentage or evaluation result must be reported accurately based on the generated report.
+P400 (Heading 2): 4. Mapping of the Project with the Sustainable Development Goals
+P401 (Normal): Table C.1 maps the project to the United Nations Sustainable Development Goals.
+P402 (Normal): Table C.1: Mapping of the project to the Sustainable Development Goals
+P403 (Normal): 
+P404 (Heading 2): 5. Source Code and Live System
+P405 (Normal): The complete source code, tests and data-generation scripts are available in the project repository: https://github.com/Anjali78999/prj59-rural-delivery-optimizer
+P406 (Normal): The deployed web application can be opened at: https://prj59.fastapicloud.dev. Online payment in the deployed system runs in gateway test mode through a built-in test gateway, so no real money is processed.
+P407 (Heading 2): 6. Executed Software Test Log
+P408 (Normal): The automated tests were run with the command python -m pytest -v on 14-10-2026 (Python 3.13.0, pytest 9.1.1). All 20 tests passed, with 27 warnings that are deprecation notices from the FastAPI, Starlette and Pydantic libraries. Table C.2 lists each test and its result.
+P409 (Normal): Table C.2: Automated test log (20 tests)
+P410 (Normal): 
+P411 (Normal): The payment, auto-dispatch, driver-route and customer-tracking features were checked manually on the deployed system, not by automated tests. In that check, a customer placed orders and paid with the test gateway, the operator ran auto-dispatch, the driver started the route and marked the orders delivered, and the customer saw the updated status.
+P412 (Heading 2): 7. Setup and Execution Instructions
+P413 (Normal): 1. Install Python 3.13 and create a virtual environment with python -m venv venv, then activate it.
+P414 (Normal): 2. Install the dependencies with pip install -r requirements.txt.
+P415 (Normal): 3. Set the operator e-mail address in the environment variable OPERATOR_EMAILS. For a deployed site, also set SECRET_KEY to a long random value and COOKIE_SECURE to 1.
+P416 (Normal): 4. Start the server with uvicorn main:app --port 8001 and open http://127.0.0.1:8001 in a browser.
+P417 (Normal): 5. A customer registers, places an order and pays with the test card 4111 1111 1111 1111, a UPI ID of the form name@upi, or cash on delivery. The operator opens the Optimizer map and Auto dispatch pages, and an approved driver sees the assigned route under My route.
+P418 (Normal): 6. Run the automated tests with python -m pytest -v.

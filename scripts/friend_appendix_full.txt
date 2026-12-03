@@ -1,0 +1,104 @@
+P322 [style=Normal, align=None, font=None, sz=None, bold=None, italic=None]:
+23.	Streamlit Inc. (n.d.) Streamlit documentation. Available at: https://docs.streamlit.io (Accessed: 22 October 2026).
+
+P323 [style=Heading 1, align=None, font=None, sz=None, bold=None, italic=None]:
+APPENDIX-A
+PSEUDOCODE
+
+P324 [style=Normal, align=None, font=None, sz=None, bold=None, italic=None]:
+This appendix gives the pseudocode of the main procedures described in Chapter 6.
+
+P325 [style=Heading 2, align=None, font=None, sz=None, bold=None, italic=None]:
+Algorithm A.1: Cluster-first, route-second planning
+
+P326 [style=Normal, align=LEFT (0), font=None, sz=None, bold=True, italic=None]:
+Input: depot, stops with coordinates and demand, number of vehicles k, capacity Q
+
+P327 [style=Normal, align=LEFT (0), font=None, sz=None, bold=True, italic=None]:
+Output: one route for each zone and the summary indicators
+
+P328 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+1.  Read the input and validate it; remove or correct invalid rows
+
+P329 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+2.  Request the distance matrix D and time matrix T for the depot and all stops
+
+P330 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+3.  Cluster the stops with K-Means (k clusters) to obtain zone labels
+
+P331 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+4.  for each zone z do
+
+P332 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+5.  Build a routing model from the depot, the stops of z, the sub-matrix of D, the demands and Q
+
+P333 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+6.  Construct a first solution, then improve it by local search until the time limit
+
+P334 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+7.  Store the ordered route of z
+
+P335 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+8.  end for
+
+P336 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+9.  Compute distance, time, vehicles used and load utilisation for every route
+
+P337 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+10. Display the routes on a map and the indicators in tables
+
+P338 [style=Heading 2, align=None, font=None, sz=None, bold=None, italic=None]:
+Algorithm A.2: K-Means clustering
+
+P339 [style=Normal, align=LEFT (0), font=None, sz=None, bold=True, italic=None]:
+Input: points x1, ..., x<i>n</i>, number of clusters k
+
+P340 [style=Normal, align=LEFT (0), font=None, sz=None, bold=True, italic=None]:
+Output: cluster label for every point
+
+P341 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+1.  Choose k initial centres using k-means++
+
+P342 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+2.  repeat
+
+P343 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+3.  Assign each point to the nearest centre
+
+P344 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+4.  Recompute every centre as the mean of the points assigned to it
+
+P345 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+5.  until the assignments do not change or the iteration limit is reached
+
+P346 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+6.  Return the labels
+
+P347 [style=Heading 2, align=None, font=None, sz=None, bold=None, italic=None]:
+Algorithm A.3: Capacity check of clusters
+
+P348 [style=Normal, align=LEFT (0), font=None, sz=None, bold=True, italic=None]:
+Input: zone labels, demand, capacity Q
+
+P349 [style=Normal, align=LEFT (0), font=None, sz=None, bold=True, italic=None]:
+Output: zone labels with no zone above capacity where feasible
+
+P350 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+1.  for each zone z whose total demand exceeds Q do
+
+P351 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+2.  Select the stop of z that is farthest from the centre of z
+
+P352 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+3.  Move it to the nearest zone with enough spare capacity
+
+P353 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+4.  Repeat from step 2 until the demand of z does not exceed Q or no zone can accept a stop
+
+P354 [style=Normal, align=LEFT (0), font=None, sz=None, bold=None, italic=None]:
+5.  end for
+
+P355 [style=Heading 1, align=None, font=None, sz=None, bold=None, italic=None]:
+APPENDIX-B
+SCREENSHOTS
+

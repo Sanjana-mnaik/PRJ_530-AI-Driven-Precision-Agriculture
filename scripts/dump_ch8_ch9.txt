@@ -1,0 +1,61 @@
+[137] <p>: 
+[138] <p>: CHAPTER 8
+OUTCOMESCHAPTER 8CHAPTER 8
+OUTCOMESOUTCOMES
+[139] <p>: 8.1 Technical Deliverables and Quantitative Gains8.1 Technical Deliverables and Quantitative Gains8.1 Technical Delivera
+[140] <p>: The project successfully delivered the production-ready KrishiAI software platform. Key technical deliverables include: 
+[141] <p>: 8.2 Mapping with Sustainable Development Goals (SDGs)8.2 Mapping with Sustainable Development Goals (SDGs)8.2 Mapping wi
+[142] <p>: KrishiAI directly aligns with four United Nations Sustainable Development Goals (SDGs). Table 8.1 details these alignmen
+[143] <p>: Table 8.1. Mapping of Project Outcomes to UN Sustainable Development GoalsTable 8.1. Mapping of Project Outcomes to UN S
+[144] <tbl>: UN SDGUN SDGUN SDGGoal NameGoal NameGoal NameAlignment and Contribution of KrishiAIAlignment and Contribution of KrishiA
+    Table rows=5, cols=3
+    Header: ['UN SDG', 'Goal Name', 'Alignment and Contribution of KrishiAI']
+[145] <p>: 8.3 Real-World Smallholder Applicability & Field Boundaries8.3 Real-World Smallholder Applicability & Field Boundaries8.
+[146] <p>: KrishiAI is designed for practical deployment across rural Krishi Vigyan Kendras (KVKs), agricultural cooperative societ
+[147] <p>: CHAPTER 9
+RESULTS AND DISCUSSIONCHAPTER 9CHAPTER 9
+RESULTS AND DISCUSSIONRESULTS AND DISCUSSION
+[148] <p>: 9.1 Experimental Setup and Performance Metrics9.1 Experimental Setup and Performance Metrics9.1 Experimental Setup and P
+[149] <p>: All model training, validation, and benchmarking were executed on a dedicated 64-bit workstation running Windows 11 with
+[150] <p>: 9.2 Three-Regime Empirical Diagnostic Evaluation9.2 Three-Regime Empirical Diagnostic Evaluation9.2 Three-Regime Empiric
+[151] <p>: To rigorously assess operational viability, KrishiAI was subjected to a three-regime empirical evaluation: (1) Held-Out 
+[152] <p>: Table 9.1. Per-Class Performance Metrics (Precision, Recall, F1) on 350 Held-Out Real PhotographsTable 9.1. Per-Class Pe
+[153] <tbl>: Crop CategoryCrop CategoryCrop CategoryTarget Pathology / Healthy ClassTarget Pathology / Healthy ClassTarget Pathology 
+    Table rows=16, cols=6
+    Header: ['Crop Category', 'Target Pathology / Healthy Class', 'Test Photos', 'Precision', 'Recall', 'F1-Score']
+[154] <p>: (2) Unconstrained Field Benchmark (PlantDoc): 90 field photographs captured in natural outdoor environments. Under uncon
+[155] <p>: Table 9.2. Three-Regime Empirical Benchmark ComparisonTable 9.2. Three-Regime Empirical Benchmark ComparisonTable 9.2. T
+[156] <tbl>: Operational Evaluation RegimeOperational Evaluation RegimeOperational Evaluation RegimeDataset SourceDataset SourceDatas
+    Table rows=4, cols=6
+    Header: ['Operational Evaluation Regime', 'Dataset Source', 'Sample Size (n)', 'Accuracy', 'Macro F1', 'Key Empirical Observation']
+[157] <p>: 9.3 Post-Hoc Temperature Calibration & Gating Verification9.3 Post-Hoc Temperature Calibration & Gating Verification9.3 
+[158] <p>: To correct overconfidence, temperature scaling was evaluated on the held-out validation distribution. Figure 9.1 display
+[159] <p>: 
+    Contains 1 drawing(s)
+[160] <p>: Figure 9.1. Empirical Calibration Reliability Diagram (Optimal Temperature T* = 0.9075)Figure 9.1. Empirical Calibration
+[161] <p>: Table 9.3. Validation Set Calibration ComparisonTable 9.3. Validation Set Calibration ComparisonTable 9.3. Validation Se
+[162] <tbl>: Metric / Calibration PropertyMetric / Calibration PropertyMetric / Calibration PropertyUncalibrated Baseline (T = 1.0)Un
+    Table rows=5, cols=4
+    Header: ['Metric / Calibration Property', 'Uncalibrated Baseline (T = 1.0)', 'Temperature Scaled (T* = 0.9075)', 'Net Improvement']
+[163] <p>: Dual uncertainty screening combining normalized entropy (H_norm > 0.72) and MSP (c_AI < 45.0%) successfully isolates amb
+[164] <p>: Table 9.4. Out-of-Distribution Gating MatrixTable 9.4. Out-of-Distribution Gating MatrixTable 9.4. Out-of-Distribution G
+[165] <tbl>: Uncertainty Screening GateUncertainty Screening GateUncertainty Screening GateEvaluation ThresholdEvaluation ThresholdEv
+    Table rows=4, cols=4
+    Header: ['Uncertainty Screening Gate', 'Evaluation Threshold', 'Target Failure Mode Protected', 'Operational Advisory Action']
+[166] <p>: 
+    Contains 1 drawing(s)
+[167] <p>: Figure 9.2. Three-Regime Domain Shift & Evaluation AnalyticsFigure 9.2. Three-Regime Domain Shift & Evaluation Analytics
+[168] <p>: The automated PyTest regression suite executed 82 unit, integration, and security tests across all system modules with a
+[169] <p>: Table 9.5. Automated Software Test Suite Execution SummaryTable 9.5. Automated Software Test Suite Execution SummaryTabl
+[170] <tbl>: Test Suite ModuleTest Suite ModuleTest Suite ModuleTarget Functionality VerifiedTarget Functionality VerifiedTarget Func
+    Table rows=8, cols=5
+    Header: ['Test Suite Module', 'Target Functionality Verified', 'Tests Run', 'Passed', 'Pass Rate']
+[171] <p>: CONCLUSION AND FUTURE WORKCONCLUSION AND FUTURE WORKCONCLUSION AND FUTURE WORK
+[172] <p>: Summary of Contributions and Key FindingsSummary of Contributions and Key FindingsSummary of Contributions and Key Findi
+[173] <p>: This project successfully engineered, validated, and documented KrishiAI, an integrated precision agriculture system des
+[174] <p>: Crucially, our three-regime empirical evaluation revealed that unconstrained field accuracy drops to 46.67% on PlantDoc 
+[175] <p>: Limitations and Future ScopeLimitations and Future ScopeLimitations and Future Scope
+[176] <p>: While KrishiAI establishes a robust framework for reliable digital agriculture, several operational boundaries remain: (
+[177] <p>: Future work will focus on: (1) Expanding model capacity to 40+ crop pathology categories using multi-task vision transfo
+[178] <p>: REFERENCESREFERENCESREFERENCES
+[179] <p>: 1. Mohanty, S.P., Hughes, D.P. and Salathé, M. (2016) 'Using deep learning for image-based plant disease detection', Fro

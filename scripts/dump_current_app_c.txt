@@ -1,0 +1,109 @@
+EL[235] <p> (style=Normal):
+Figure B.4. Evidence-Based Agronomic Management Guidance & PPE Safety
+
+EL[236] <p> (style=Normal):
+Figure B.4 captures the actionable agronomic advisory panel. Based on the confirmed pathology and AVI severity band, the system provides structured Integrated Pest Management (IPM) recommendations, distinguishing between cultural sanitation practices, organic biopesticide options, and targeted chemical active ingredients with mandatory Pre-Harvest Interval (PHI) and PPE protective warnings.
+
+EL[237] <p> (style=Normal):
+
+   [Contains 1 drawing(s)]
+
+EL[238] <p> (style=Normal):
+Figure B.5. Authenticated Agronomist Expert Review Interface
+
+EL[239] <p> (style=Normal):
+Figure B.5 presents the authenticated Agronomist Expert Review portal. Certified extension specialists can inspect pending AI diagnoses, review high-resolution leaf photographs alongside calibrated confidence scores, and either confirm or override the classification. The agronomist's digital signature and timestamp are cryptographically appended to the audit ledger record.
+
+EL[240] <p> (style=Normal):
+
+   [Contains 1 drawing(s)]
+
+EL[241] <p> (style=Normal):
+Figure B.6. Cryptographic Blockchain Audit Ledger Explorer
+
+EL[242] <p> (style=Normal):
+Figure B.6 shows the Blockchain Ledger Explorer dashboard. The table displays immutable diagnostic blocks chained via SHA-256 hashes. Each row reveals the block index, timestamp, image SHA-256 fingerprint, predicted disease class, confidence, AVI score, mined Proof-of-Work nonce (satisfying difficulty level 2 with leading '00' bits), and chain integrity verification status.
+
+EL[243] <p> (style=Normal):
+
+   [Contains 1 drawing(s)]
+
+EL[244] <p> (style=Normal):
+Figure B.7. Farmer Diagnostic History and Field Longitudinal Tracking
+
+EL[245] <p> (style=Normal):
+Figure B.7 displays the farmer's historical diagnostic timeline. This panel provides smallholders with longitudinal tracking of disease incidence across multiple field plots and crop seasons, displaying past leaf photographs, confirmed pathogen classes, AVI risk progression, and status badges indicating agronomist review verification.
+
+EL[246] <p> (style=Normal):
+
+   [Contains 1 drawing(s)]
+
+EL[247] <p> (style=Normal):
+Figure B.8. Administrative Telemetry and System Health Console
+
+EL[248] <p> (style=Normal):
+Figure B.8 illustrates the administrative telemetry console. System administrators can monitor server CPU/RAM utilization, active PyTorch worker threads, average inference latency in milliseconds, blockchain ledger synchronization metrics, and automated regression test status.
+
+EL[249] <p> (style=Heading 1):
+APPENDIX-C
+ENCLOSURES
+
+EL[250] <p> (style=Normal):
+This appendix presents official institutional enclosures, conference acceptance documentation, academic integrity reports, and sustainability mappings verifying the research rigor and institutional compliance of KrishiAI.
+
+EL[251] <p> (style=Normal):
+C.1 Conference Paper Acceptance Notification
+
+EL[252] <p> (style=Normal):
+Our peer-reviewed research manuscript entitled 'AI-Driven Precision Agriculture System for Crop Health Monitoring and Foliar Pathology Diagnosis (KrishiAI)' (Paper ID: TR1013) was officially accepted for presentation and publication in the proceedings of the National Conference on Digital Technology and Engineering (NCDTE-26), organized by the Department of Computer Science and Engineering, RV Institute of Technology and Management (RVITM), Bengaluru. Figure C.1 reproduces the official acceptance email.
+
+EL[253] <p> (style=Normal):
+
+   [Contains 1 drawing(s)]
+
+EL[254] <p> (style=Normal):
+Figure C.1. Official NCDTE-26 Conference Acceptance Notification (Paper ID: TR1013)
+
+EL[255] <p> (style=Normal):
+C.2 Academic Integrity & Plagiarism Screening Report
+
+EL[256] <p> (style=Normal):
+In accordance with institutional guidelines, the complete KrishiAI project report was subjected to automated anti-plagiarism screening. The document achieved an overall similarity index of exactly 4.0%, significantly below the mandatory institutional ceiling of 15.0%. Figure C.2 reproduces the official similarity index screening certificate.
+
+EL[257] <p> (style=Normal):
+
+   [Contains 1 drawing(s)]
+
+EL[258] <p> (style=Normal):
+Figure C.2. Institutional Similarity Index / Plagiarism Screening Report (4.0% Overall Similarity)
+
+EL[259] <p> (style=Normal):
+C.3 Project Enclosures and Repository Verification Summary
+
+EL[260] <p> (style=Normal):
+Table C.1 summarizes all project verification artifacts, official repositories, and conference enclosures associated with KrishiAI.
+
+EL[261] <p> (style=Normal):
+Table C.1. Summary of Project Enclosures and Verification Artifacts
+
+EL[262] <tbl> rows=6 cols=3:
+  Row 0: ['Enclosure Item', 'Artifact / Identifier', 'Verification & Archival Status']
+  Row 1: ['Conference Paper Acceptance', 'NCDTE-26 Notification (Paper ID: TR1013)', 'Accepted with Minor Revision; Camera-Ready Submitted (Figure C.1)']
+  Row 2: ['Plagiarism Clearance Certificate', 'Institutional Turnitin / Plagiarism Audit', 'Certified: 4.0% Overall Similarity Index (<15.0% Limit) (Figure C.2)']
+  Row 3: ['Project Implementation Repository', 'KrishiAI GitHub Repository (PRJ-530)', 'Complete codebase, PyTorch weights, and test suites archived']
+  Row 4: ['Automated Test Verification Log', 'PyTest 82-Test Execution Transcript', '100% Pass Rate across vision, validation, calibration, and ledger suites']
+  Row 5: ['SDG Sustainability Framework', 'UN SDG Mapping Framework (SDGs 2, 9, 12, 13)', 'Documented alignment with global sustainability goals (Figure C.3)']
+
+EL[263] <p> (style=Normal):
+C.4 Mapping with UN Sustainable Development Goals (SDGs)
+
+EL[264] <p> (style=Normal):
+Figure C.3 illustrates how KrishiAI directly supports United Nations Sustainable Development Goals SDG 2 (Zero Hunger), SDG 9 (Industry, Innovation and Infrastructure), SDG 12 (Responsible Consumption and Production), and SDG 13 (Climate Action) by mitigating smallholder crop losses, democratizing edge deep learning, enforcing pesticide safety, and guiding climate-resilient farming.
+
+EL[265] <p> (style=Normal):
+
+   [Contains 1 drawing(s)]
+
+EL[266] <p> (style=Normal):
+Figure C.3. Mapping of KrishiAI with United Nations Sustainable Development Goals (SDGs)
+

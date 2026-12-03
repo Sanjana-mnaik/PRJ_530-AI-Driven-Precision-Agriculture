@@ -1,0 +1,36 @@
+P211 (Normal): The interface is built with Streamlit (Streamlit Inc., n.d.). A sidebar collects the inputs and parameters, and the main area shows the results. Folium (Folium contributors, n.d.) draws the depot, the stops coloured by zone and the route of each vehicle on an OpenStreetMap base map, and tables report the distance, time and load of every route. Screenshots of the application are given in Appendix B and are referred to in Section 6.3.
+P216 (Normal): where μ<i>j</i> is the centre of cluster j. The algorithm alternates between assigning each point to its nearest centre and recomputing each centre as the mean of its assigned points, until the assignments no longer change. The pseudocode is given in Appendix A (Algorithm A.2).
+P222 (Normal): Algorithm A.1 in Appendix A gives the complete procedure in pseudocode form. In summary, the stops are clustered, a route is computed for every cluster, and the indicators of all routes are accumulated.
+P224 (Normal): The main screens of the application are shown in Appendix B. Figures B.1 to B.4 show the customer screens (home page, order form, dashboard and payment), Figures B.5 and B.6 the driver screens, Figures B.7 to B.10 the operator screens (driver approval, optimizer, route assignment and auto dispatch) and Figures B.11 to B.13 the optimised hub routes and the parameter panel.
+P243 (List Bullet): Result tables and screenshots that document the behaviour of the system (Chapter 9 and Appendix B).
+P251 (Normal): The work contributes to several Sustainable Development Goals (SDGs), namely SDG 8, SDG 9, SDG 10, SDG 12 and SDG 13. The detailed mapping is given in Table C.1 in Appendix C.
+P323 (Heading 1): APPENDIX-A
+PSEUDOCODE
+P324 (Normal): This appendix gives the pseudocode of the main procedures described in Chapter 6.
+P325 (Heading 2): Algorithm A.1: Cluster-first, route-second planning
+P338 (Heading 2): Algorithm A.2: K-Means clustering
+P347 (Heading 2): Algorithm A.3: Capacity check of clusters
+P355 (Heading 1): APPENDIX-B
+SCREENSHOTS
+P390 (Heading 1): APPENDIX-C
+ENCLOSURES
+Table 0: rows=2 cols=2 header=['Mr. Pratyush Acharya Project Guide, PSCS Presidency University', 'Ms. Delsy Jyothi Program Project Coordinator, PSCS Presidency University']
+Table 1: rows=1 cols=3 header=['Examiner-1 Name: Designation: University/College:', '', 'Examiner-2 Name: Designation:   University/College:']
+Table 2: rows=67 cols=3 header=['CHAPTER NO', 'TITLE', 'PAGE NO']
+Table 3: rows=22 cols=3 header=['SL NO', 'TITLE', 'PAGE NO']
+Table 4: rows=18 cols=4 header=['Sl. No.', 'Figure No.', 'Figure Caption']
+Table 5: rows=14 cols=4 header=['Sl. No.', 'Table No.', 'Table Caption']
+Table 6: rows=16 cols=2 header=['Abbreviation', 'Full Form']
+Table 7: rows=7 cols=4 header=['Approach', 'Representative work', 'Strength']
+Table 8: rows=7 cols=2 header=['Gap', 'Description']
+Table 9: rows=9 cols=2 header=['Component', 'Purpose']
+Table 10: rows=5 cols=3 header=['Field', 'Type', 'Description']
+Table 11: rows=7 cols=3 header=['Objective', 'Gap addressed', 'Chapter']
+Table 12: rows=6 cols=3 header=['Module', 'Input', 'Output']
+Table 13: rows=6 cols=2 header=['Setting', 'Value']
+Table 14: rows=13 cols=3 header=['Activity', 'Weeks', 'Deliverable']
+Table 15: rows=9 cols=2 header=['Item', 'Value']
+Table 16: rows=5 cols=5 header=['Method', 'Distance (km)', 'Time (h)']
+Table 17: rows=4 cols=5 header=['Stops', 'Clusters', 'Distance (km)']
+Table 18: rows=6 cols=2 header=['SDG', 'Relevance to the project']
+Table 19: rows=21 cols=4 header=['No.', 'Test', 'What it checks']

@@ -1,0 +1,18 @@
+EL[41] <p> (): This chapter reviewed foundational literature spanning foliar pathology CNNs, edge-efficient vision 
+EL[53] <p> (): The proposed methodology for KrishiAI establishes an end-to-end, trustworthy, and edge-deployable pr
+EL[108] <p> (): This chapter presents the concrete system design, software engineering implementation, algorithmic f
+EL[118] <p> (): 6.2 ALGORITHMS6.2 ALGORITHMS6.2 ALGORITHMS
+EL[119] <p> (): The operational execution of KrishiAI is governed by three primary algorithmic procedures executing 
+EL[129] <p> (): Chapter 6 detailed the modular implementation, core algorithms, user interfaces, and full-stack inte
+EL[200] <p> (): REFERENCESREFERENCESREFERENCES
+EL[209] <p> (): 9. Eastlake, D. and Jones, P. (2001) 'US Secure Hash Algorithm 1 and SHA-256 (RFC 3174)', Internet E
+EL[214] <p> (): APPENDIX-A
+PSEUDOCODEAPPENDIX-AAPPENDIX-A
+PSEUDOCODEPSEUDOCODE
+EL[215] <p> (): A.1 Multi-Stage Pre-Inference Vision Validation AlgorithmA.1 Multi-Stage Pre-Inference Vision Valida
+EL[216] <p> (): ALGORITHM 1: Multi-Stage Pre-Inference Vision Validation Gateway
+INPUT: Raw input image buffer I_raw
+EL[218] <p> (): ALGORITHM 2: Temperature-Scaled Softmax and Dual Uncertainty Gating
+INPUT: Raw model logit vector z 
+EL[220] <p> (): ALGORITHM 3: Local Cryptographic Audit Ledger with Proof-of-Work Nonce Mining
+INPUT: Previous block 

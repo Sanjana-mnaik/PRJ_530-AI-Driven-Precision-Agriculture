@@ -1,0 +1,500 @@
+{
+  "Corn___Common_rust": {
+    "crop": "Corn (Maize)",
+    "disease_name": "Common Rust",
+    "causal_agent": "Puccinia sorghi (Fungus)",
+    "typical_symptoms": [
+      "Small, circular to elongate golden-brown to cinnamon-brown pustules on both upper and lower leaf surfaces.",
+      "Powdery rust spores (urediniospores) rupture through leaf epidermis and rub off onto fingers.",
+      "In advanced stages, pustules darken to brownish-black as overwintering teliospores develop."
+    ],
+    "diagnostic_limitations": "May resemble Southern Corn Rust (Puccinia polysora), which typically produces smaller, lighter-colored pustules confined largely to the upper leaf surface in hot, humid climates.",
+    "cultural_and_sanitation": [
+      "Select and plant certified rust-resistant or tolerant maize hybrid cultivars.",
+      "Practice balanced crop rotation with non-host crops (e.g., legumes or brassicas) to disrupt pathogen survival in crop debris.",
+      "Ensure recommended plant spacing to promote airflow and accelerate leaf drying following dew or precipitation."
+    ],
+    "biological_options": [
+      "Bio-fungicides based on Bacillus subtilis or Trichoderma viride formulations have shown preventive foliar suppression in mild infection contexts.",
+      "Preserve natural hyperparasitic fungi (e.g., Sphaerellopsis filum) where present in integrated pest management programs."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "Fungicide intervention is typically justified only on susceptible inbreds or high-value grain maize when rust pustules cover > 5% of the upper canopy leaf area prior to the tasseling (VT) / silking (R1) phenological stage under continuous cool, moist weather.",
+      "active_ingredients_reference": "Registered triazole (e.g., tebuconazole) or strobilurin (e.g., azoxystrobin) foliar fungicides as approved under local pesticide regulatory authorities (e.g., CIBRC in India, EPA in USA).",
+      "safety_and_ppe": "Wear chemical-resistant gloves, protective eye goggles, vapor respirator, long-sleeved shirt, and sturdy rubber boots during mixing and foliar application.",
+      "label_compliance": "Always read and adhere strictly to registered product label instructions regarding target crop, maximum rate per hectare, maximum seasonal applications, and mandatory pre-harvest intervals (PHI, typically 21-30 days for grain maize)."
+    },
+    "extension_escalation": [
+      "Uncertainty between Common Rust and quarantine-regulated Southern Rust.",
+      "Rapid pustule spread progressing to upper leaf tiers prior to pollination.",
+      "Suspected resistance or lack of efficacy following a compliant chemical application."
+    ],
+    "authoritative_references": [
+      "FAO Crop Protection Compendium — Zea mays & Puccinia sorghi.",
+      "ICAR-Indian Institute of Maize Research (IIMR) Disease Management Bulletin.",
+      "Purdue University Extension: Common and Southern Corn Rusts (BP-82-W)."
+    ]
+  },
+  "Corn___healthy": {
+    "crop": "Corn (Maize)",
+    "disease_name": "Healthy Foliage",
+    "causal_agent": "None (Asymptomatic vegetative tissue)",
+    "typical_symptoms": [
+      "Uniform green leaf pigmentation without necrotic lesions, chlorotic halos, or sporulating pustules.",
+      "Intact parallel venation and normal leaf turgidity."
+    ],
+    "diagnostic_limitations": "Early systemic nutrient deficiencies (e.g., mild nitrogen chlorosis or sulfur deficiency) or latent viral infections may not show immediate macroscopic lesions.",
+    "cultural_and_sanitation": [
+      "Maintain scheduled field scouting twice weekly during vegetative to reproductive transition.",
+      "Continue balanced soil fertility management aligned with soil test recommendations.",
+      "Keep field margins free from invasive grass weeds that harbor alternative rust and mosaic vectors."
+    ],
+    "biological_options": [
+      "Encourage beneficial soil microflora and mycorrhizal colonization through organic compost amendments."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "No chemical fungicide treatment is needed or recommended for healthy asymptomatic foliage.",
+      "active_ingredients_reference": "None required.",
+      "safety_and_ppe": "Standard field scouting safety (sun protection, field boots).",
+      "label_compliance": "Unnecessary prophylactic fungicide sprays increase production costs and select for fungal pathogen resistance."
+    },
+    "extension_escalation": [
+      "Emergence of uncharacteristic leaf striping, stunting, or widespread foliar discoloration."
+    ],
+    "authoritative_references": [
+      "ICAR-IIMR Maize Field Scouting & Integrated Pest Management Guidelines."
+    ]
+  },
+  "Potato___Early_blight": {
+    "crop": "Potato",
+    "disease_name": "Early Blight",
+    "causal_agent": "Alternaria solani (Fungus)",
+    "typical_symptoms": [
+      "Dark brown to black necrotic spots appearing first on older, lower canopy foliage.",
+      "Characteristic concentric circular rings forming a distinctive 'target board' pattern.",
+      "Lesions often delimited by leaf veins with surrounding yellow chlorotic margins; infected leaves eventually senesce and drop."
+    ],
+    "diagnostic_limitations": "Can be confused with brown spot (Alternaria alternata), ozone injury, or magnesium deficiency which also cause lower foliar necrosis without concentric rings.",
+    "cultural_and_sanitation": [
+      "Practice 3- to 4-year crop rotations with non-solanaceous crops (avoid planting after tomato, pepper, or eggplant).",
+      "Destroy and bury infected crop haulms immediately after harvest; do not leave cull piles near fields.",
+      "Adopt drip or furrow irrigation to minimize foliar wetting duration; avoid late-afternoon overhead irrigation."
+    ],
+    "biological_options": [
+      "Bio-fungicides containing Bacillus amyloliquefaciens or copper octanoate for preventive suppressive management in organic potato production."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "Apply protective foliar treatments when environmental conditions consistently favor Alternaria (alternating wet and dry periods with temperatures 24-29°C) and lower canopy spotting is confirmed prior to tuber bulking.",
+      "active_ingredients_reference": "Protectant multi-site contact fungicides (mancozeb, chlorothalonil) or translaminar strobilurin/SDHI modes of action registered under national plant protection regulatory boards.",
+      "safety_and_ppe": "Wear chemical-resistant nitrile gloves, safety spectacles, particle respirator, and protective coveralls.",
+      "label_compliance": "Rotate chemical classes (FRAC groups) to prevent Alternaria resistance. Observe strict pre-harvest intervals (PHI, typically 7-14 days for potatoes) and re-entry intervals."
+    },
+    "extension_escalation": [
+      "Defoliation exceeding 10% of lower canopy foliage during early tuber initiation.",
+      "Lesions observed directly on stems or developing tubers.",
+      "Lack of disease suppression despite weather-timed protectant applications."
+    ],
+    "authoritative_references": [
+      "ICAR-Central Potato Research Institute (CPRI) Shimla — Disease Identification Bulletin.",
+      "University of Wisconsin-Madison Extension: Potato Early Blight (A3839).",
+      "FAO Solanaceous Plant Pathology Manual."
+    ]
+  },
+  "Potato___Late_blight": {
+    "crop": "Potato",
+    "disease_name": "Late Blight",
+    "causal_agent": "Phytophthora infestans (Oomycete)",
+    "typical_symptoms": [
+      "Water-soaked, dark green to brown or purplish-black expanding lesions, often starting at leaf margins or tips.",
+      "Under humid/dew conditions, a delicate white cottony or mildew-like sporulation appears on the lesion underside.",
+      "Rapidly blights and destroys leaves, stems, and entire canopy in cool, humid conditions within days; causes reddish-brown dry granular rot inside tubers."
+    ],
+    "diagnostic_limitations": "Requires careful differentiation from Early Blight, Botrytis grey mold, and frost damage. The presence of white sporulation at the active lesion margin under high humidity is the diagnostic hallmark.",
+    "cultural_and_sanitation": [
+      "Plant only certified disease-free seed tubers from verified suppliers; never plant tubers from fields with late blight history.",
+      "Completely destroy volunteer potato plants, cull piles, and nightshade weeds prior to planting season.",
+      "Hill soil well over developing tuber rows to prevent down-washed sporangia from reaching tubers.",
+      "Kill potato haulms (chemically or mechanically) at least 14 days before harvest to allow skins to mature and sporangia on surface to die."
+    ],
+    "biological_options": [
+      "Preventive applications of copper hydroxide or approved fixed copper compounds in certified organic cultivation.",
+      "Strict sanitation and resistant variety deployment are the most effective non-chemical strategies."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "CRITICAL EMERGENCY: Late blight is an explosive pathogen. If regional blight warnings are triggered or first foliar lesions are confirmed, immediate protective or systemic intervention is vital.",
+      "active_ingredients_reference": "Protectant contacts (mancozeb, cyazofamid) alternating with systemic oomycete-specific compounds (metalaxyl/mefenoxam, dimethomorph, mandipropamid) registered with local pesticide boards.",
+      "safety_and_ppe": "Full personal protective equipment required: chemical-resistant suit, nitrile gloves, eye-protection goggles, organic vapor/particulate half-face respirator, and impermeable boots.",
+      "label_compliance": "Follow anti-resistance strategies strictly: never apply single-site systemic fungicides alone; tank-mix with a broad-spectrum protectant and observe strict pre-harvest interval (PHI) mandates."
+    },
+    "extension_escalation": [
+      "Any suspected Late Blight find should be immediately reported to the local Agricultural Extension Office to monitor regional epidemic spread.",
+      "Tubers displaying sunken, brown-to-purple discolored surface skin upon harvest.",
+      "Suspected insensitivity to metalaxyl/phenylamide fungicides."
+    ],
+    "authoritative_references": [
+      "ICAR-CPRI Technical Bulletin: Epidemiology and Management of Potato Late Blight.",
+      "EuroBlight European Network for Late Blight Monitoring.",
+      "Cornell University Extension: Late Blight on Potatoes and Tomatoes."
+    ]
+  },
+  "Potato___healthy": {
+    "crop": "Potato",
+    "disease_name": "Healthy Foliage",
+    "causal_agent": "None (Asymptomatic vegetative tissue)",
+    "typical_symptoms": [
+      "Compound pinnate leaves with vibrant green color, smooth margins, and turgid leaflets without spots or necrosis.",
+      "Healthy stems without dark water-soaked streaks or lesion girdling."
+    ],
+    "diagnostic_limitations": "Latent seed-borne viruses (e.g., Potato Virus Y or X) or latent bacterial wilt (Ralstonia solanacearum) may not exhibit visible foliar symptoms in cool weather.",
+    "cultural_and_sanitation": [
+      "Continue regular crop surveillance twice weekly, focusing on lower canopy and windward field borders.",
+      "Maintain balanced nitrogen fertilization (avoid excess N which delays maturity and creates lush susceptible foliage).",
+      "Monitor soil moisture carefully; avoid prolonged waterlogging which predisposes plants to root and tuber rots."
+    ],
+    "biological_options": [
+      "Maintain beneficial rhizosphere microbes and ensure soil organic matter is maintained."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "No chemical sprays required. If regional late blight forecasting models indicate high risk, maintain protective watch without spraying until conditions warrant.",
+      "active_ingredients_reference": "None required.",
+      "safety_and_ppe": "Standard farm clothing and boots for routine scouting.",
+      "label_compliance": "Fungicide applications on completely healthy crops under low-disease-risk weather are uneconomical and environmentally detrimental."
+    },
+    "extension_escalation": [
+      "Sudden unexpected localized wilting of foliage during warm daylight hours.",
+      "Emergence of foliar mottling or mosaic patterns."
+    ],
+    "authoritative_references": [
+      "ICAR-CPRI Potato Crop Management Handbooks."
+    ]
+  },
+  "Tomato___Early_blight": {
+    "crop": "Tomato",
+    "disease_name": "Early Blight",
+    "causal_agent": "Alternaria solani (Fungus)",
+    "typical_symptoms": [
+      "Dark brown to black necrotic spots starting on the oldest lower leaves.",
+      "Spots expand up to 1-1.5 cm diameter with prominent concentric ridges ('target-board' effect).",
+      "Tissue surrounding spots turns chlorotic (yellow); infected leaves turn completely yellow, wither, and drop, exposing developing fruit to sunscald."
+    ],
+    "diagnostic_limitations": "May resemble Septoria leaf spot (Septoria lycopersici), which typically produces smaller spots (2-3 mm) with tiny black fruiting bodies (pycnidia) in the center, or bacterial spot.",
+    "cultural_and_sanitation": [
+      "Stake or trellis tomato plants to elevate foliage off wet soil and maximize canopy air circulation.",
+      "Apply organic or plastic mulch around the plant base to prevent rain and irrigation droplets from splashing fungal spores from the soil onto lower leaves.",
+      "Prune the lower 25-30 cm of canopy leaves once plants are well established.",
+      "Rotate out of solanaceous crops for a minimum of 2-3 years."
+    ],
+    "biological_options": [
+      "Formulations of Trichoderma harzianum or Bacillus subtilis applied preventively to root zones and foliar surfaces.",
+      "Copper octanoate (copper soap) approved for organic tomato production."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "Initiate protective treatment when symptoms first appear on lower canopy and weather conditions (warm, high humidity or frequent overhead rain) favor disease spread.",
+      "active_ingredients_reference": "Registered protective contact fungicides (chlorothalonil, mancozeb) or systemic/translaminar fungicides (azoxystrobin, difenoconazole, boscalid) as approved by national regulatory authorities.",
+      "safety_and_ppe": "Wear nitrile chemical gloves, protective splash goggles, particle respirator, long-sleeved workwear, and rubber boots.",
+      "label_compliance": "Observe mandatory pre-harvest intervals (PHI, typically 1-7 days depending on the registered chemical) strictly when tomatoes are in harvesting phase."
+    },
+    "extension_escalation": [
+      "Lesions advancing rapidly into the middle and upper third of the canopy during fruit set.",
+      "Dark, sunken, leathery lesions developing at the stem-end of ripening tomato fruits.",
+      "Fungicide treatment failure under standard application parameters."
+    ],
+    "authoritative_references": [
+      "ICAR-Indian Institute of Vegetable Research (IIVR) Tomato Pathology Guide.",
+      "University of California IPM: Tomato Early Blight (Pest Management Guidelines).",
+      "FAO Tomato Integrated Pest Management Technical Bulletin."
+    ]
+  },
+  "Tomato___Late_blight": {
+    "crop": "Tomato",
+    "disease_name": "Late Blight",
+    "causal_agent": "Phytophthora infestans (Oomycete)",
+    "typical_symptoms": [
+      "Irregular, water-soaked oily grayish-green lesions that rapidly turn dark brown or purplish-black.",
+      "Under cool, moist conditions, delicate white fungal-like sporulation forms on the underside of leaves and along succulent green stems.",
+      "Whole branches collapse and turn brown, appearing frost-damaged or scorched; green and ripe fruit develop large, greasy, firm, golden-brown to dark lesions with rough surfaces."
+    ],
+    "diagnostic_limitations": "Distinguish from Early Blight and blossom end rot. Late blight fruit lesions are typically on the shoulder or side of the fruit with a greasy texture, not confined to the blossom end.",
+    "cultural_and_sanitation": [
+      "Select and cultivate blight-resistant or tolerant hybrid varieties (e.g., containing Ph-2 and Ph-3 resistance genes).",
+      "Avoid planting tomatoes adjacent to or downwind from potato fields.",
+      "Destroy and bag all infected plants immediately upon discovery; do not compost blight-infected tomato haulms or fruit.",
+      "Eliminate all solanaceous weed hosts (black nightshade, horse nettle) in field borders."
+    ],
+    "biological_options": [
+      "Preventive fixed copper compounds applied prior to disease onset in certified organic management.",
+      "Strict canopy aeration and preventative sanitation are critical."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "EMERGENCY INTERVENTION: If regional late blight is detected or weather is persistently cool (15-22°C) and rainy/foggy, immediate protective fungicide coverage is necessary to prevent total crop loss.",
+      "active_ingredients_reference": "Contact protectants (chlorothalonil, mancozeb) alternating with oomycete-targeted systemics (famoxadone+cymoxanil, dimethomorph, fluopicolide, mandipropamid) registered for tomato.",
+      "safety_and_ppe": "Mandatory full PPE: chemical splash suit, nitrile/neoprene gloves, chemical goggles, organic vapor respirator, and impermeable footwear.",
+      "label_compliance": "Strictly verify the pre-harvest interval (PHI) for tomatoes in continuous picking cycles. Rotate FRAC chemical codes to avoid pathogen resistance."
+    },
+    "extension_escalation": [
+      "Immediate alert to agricultural extension services upon first visual confirmation of tomato late blight.",
+      "Extensive greasy lesions appearing on green or market-ripe fruit.",
+      "Systemic stem collapse observed across multiple field rows."
+    ],
+    "authoritative_references": [
+      "ICAR-IIVR Varanasi Tomato Disease Advisory.",
+      "Cornell University Extension: Tomato Late Blight Management.",
+      "USABlight: Late Blight Diagnostic and Alert System."
+    ]
+  },
+  "Tomato___healthy": {
+    "crop": "Tomato",
+    "disease_name": "Healthy Foliage",
+    "causal_agent": "None (Asymptomatic vegetative tissue)",
+    "typical_symptoms": [
+      "Robust compound leaves with rich green color, regular serration, and glandular trichomes intact.",
+      "Uniform vegetative growth without chlorotic flecking, necrotic spotting, or leaf curling."
+    ],
+    "diagnostic_limitations": "Early-stage viral infections (such as Tomato Yellow Leaf Curl Virus) may take 2-3 weeks from whitefly inoculation before distinctive upward leaf cupping appears.",
+    "cultural_and_sanitation": [
+      "Conduct routine scouting twice weekly inspecting the undersides of leaves and growing tips.",
+      "Maintain adequate trellising and spacing to sustain good airflow and sunlight penetration.",
+      "Maintain balanced calcium and moisture levels to prevent physiological disorders like blossom end rot."
+    ],
+    "biological_options": [
+      "Foster natural predatory mites and beneficial insects to suppress vector insects (aphids, thrips, whiteflies)."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "No chemical fungicide applications are warranted for healthy crops.",
+      "active_ingredients_reference": "None required.",
+      "safety_and_ppe": "Standard farm field wear.",
+      "label_compliance": "Avoid unnecessary chemical applications to conserve beneficial insects and lower production overhead."
+    },
+    "extension_escalation": [
+      "Sudden widespread upward leaf curling, stunting, or mosaic mottling."
+    ],
+    "authoritative_references": [
+      "ICAR-IIVR Vegetable Production and Protection Manuals."
+    ]
+  },
+  "Grape___Black_rot": {
+    "crop": "Grape",
+    "disease_name": "Black Rot",
+    "causal_agent": "Guignardia bidwellii (Phyllosticta ampelicida) (Fungus)",
+    "typical_symptoms": [
+      "Small, circular reddish-brown necrotic spots with dark margins on leaves, often bearing tiny black pycnidia in rings.",
+      "Infected berries turn brown, soften, shrivel rapidly, and transform into hard, black, wrinkled mummies that cling to clusters.",
+      "Dark, elongated cankers or lesions on young green canes, petioles, and tendrils."
+    ],
+    "diagnostic_limitations": "Early leaf lesions can be mistaken for Anthracnose (Elsinoë ampelina) or Phomopsis cane and leaf spot before fruit symptoms and pycnidial rings manifest.",
+    "cultural_and_sanitation": [
+      "Thoroughly remove and destroy all mummified grape clusters and infected canes during dormant winter pruning.",
+      "Maintain open canopy training and leaf thinning around fruiting zones to improve air circulation and sunlight penetration.",
+      "Mow vineyard floor vegetation regularly to reduce humidity and canopy moisture retention."
+    ],
+    "biological_options": [
+      "Apply Bacillus subtilis or Bacillus amyloliquefaciens bio-fungicides preventively during early shoot emergence.",
+      "Copper-based formulations (Bordeaux mixture or copper hydroxide) can provide organic suppression when applied prior to infection events."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "Foliar fungicide protection is critical starting from early shoot development (1-3 inches) through bloom and 4 weeks post-bloom, particularly when warm rain (above 15°C) occurs.",
+      "active_ingredients_reference": "Registered DMI triazoles (e.g., tebuconazole, myclobutanil) or QoI strobilurins (e.g., azoxystrobin, kresoxim-methyl), rotating modes of action (FRAC 3 and FRAC 11) to mitigate resistance.",
+      "safety_and_ppe": "Wear chemical-resistant nitrile gloves, protective eyewear, vapor respirator, long-sleeved overalls, and rubber boots during preparation and spraying.",
+      "label_compliance": "Adhere strictly to vineyard pre-harvest intervals (PHI, 14-21 days) and maximum seasonal application allowances per hectare."
+    },
+    "extension_escalation": [
+      "Severe cluster mummification despite adhering to a preventive seasonal spray program.",
+      "Suspected resistance against QoI (Group 11) or DMI (Group 3) fungicides."
+    ],
+    "authoritative_references": [
+      "ICAR-National Research Centre for Grapes (NRCG), Pune — Disease Management Guidelines.",
+      "Cornell University Cooperative Extension: Grape Black Rot Compendium."
+    ]
+  },
+  "Grape___Esca": {
+    "crop": "Grape",
+    "disease_name": "Esca (Black Measles / Grapevine Trunk Disease)",
+    "causal_agent": "Fungal complex primarily including Phaeomoniella chlamydospora, Phaeoacremonium minimum, and Fomitiporia mediterranea",
+    "typical_symptoms": [
+      "Interveinal chlorosis and necrosis creating a characteristic 'tiger-stripe' pattern on mature leaves.",
+      "Small, dark purplish or brownish specks ('measles') on the skin of maturing berries.",
+      "Sudden midsummer canopy wilting and collapse (apoplexy), accompanied by internal vascular wood decay and dark streaking."
+    ],
+    "diagnostic_limitations": "Tiger-stripe foliar symptoms may closely resemble Eutypa dieback or severe magnesium/potassium deficiency in initial stages.",
+    "cultural_and_sanitation": [
+      "Delay dormant pruning until late winter / early spring when wound healing is accelerated and spore flight is minimized.",
+      "Protect large pruning wounds immediately with certified wound sealants, paint, or Trichoderma-based biocontrol pastes.",
+      "Uproot and destroy chronically unproductive, dead, or severely trunk-infected vines to eliminate field inoculum reservoirs."
+    ],
+    "biological_options": [
+      "Apply Trichoderma atroviride or Trichoderma harzianum formulations directly onto fresh pruning wounds within 24 hours of cutting."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "No curative synthetic fungicide cures established internal trunk wood rot. Preventive chemical management focuses on protecting annual pruning wounds against airborne ascospores.",
+      "active_ingredients_reference": "Thiophanate-methyl or pyraclostrobin registered pruning wound sprays applied following vineyard trimming.",
+      "safety_and_ppe": "Wear protective gloves, eye protection, and protective clothing during wound treatment.",
+      "label_compliance": "Ensure complete coverage of cuts exceeding 2 cm diameter. Adhere to regional vineyard guidelines."
+    },
+    "extension_escalation": [
+      "Widespread apoplectic vine collapse affecting multiple vineyard blocks.",
+      "Need for trunk renewal (retraining sucker shoots) or expert trunk surgery verification."
+    ],
+    "authoritative_references": [
+      "ICAR-NRCG Pune Grapevine Trunk Disease Diagnostic Circular.",
+      "University of California IPM Guidelines: Esca (Black Measles) in Grapevines."
+    ]
+  },
+  "Grape___Leaf_blight": {
+    "crop": "Grape",
+    "disease_name": "Leaf Blight (Isariopsis Leaf Spot)",
+    "causal_agent": "Pseudocercospora vitis (Isariopsis clavispora) (Fungus)",
+    "typical_symptoms": [
+      "Large, irregular to angular reddish-brown to dark brown necrotic lesions on mature foliage.",
+      "Faint purplish or dark borders surrounding lesions on the upper leaf surface.",
+      "Severe late-season infections trigger premature defoliation, impairing cane ripening and berry sugar accumulation."
+    ],
+    "diagnostic_limitations": "Can be confused with Black Rot leaf lesions; however, Isariopsis spots lack the prominent concentric ring of black pycnidia and typically appear later in the growing season.",
+    "cultural_and_sanitation": [
+      "Improve canopy aeration through judicious shoot positioning and lateral removal.",
+      "Plow down or destroy fallen infected autumn leaves to accelerate residue decomposition and reduce overwintering stromata.",
+      "Avoid excessive late-season nitrogen applications that prolong succulent, susceptible vegetative growth."
+    ],
+    "biological_options": [
+      "Foliar applications of copper hydroxide or sulfur formulations during post-veraison periods under moderate disease pressure."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "Initiate foliar protection if leaf spotting begins spreading across mid-canopy foliage prior to veraison under humid weather.",
+      "active_ingredients_reference": "Mancozeb, chlorothalonil, or copper oxychloride as permitted by local vineyard export standards.",
+      "safety_and_ppe": "Wear nitrile gloves, particulate mask, safety goggles, and protective outerwear during spray operations.",
+      "label_compliance": "Strictly observe pre-harvest interval (PHI) constraints, especially for table or wine grape export batches."
+    },
+    "extension_escalation": [
+      "Uncontrolled early-season defoliation threatening current-year harvest and next-year bud fruitfulness."
+    ],
+    "authoritative_references": [
+      "ICAR-NRCG Pune Post-Harvest and Canopy Pathology Handbook.",
+      "EPPO Global Database: Pseudocercospora vitis Datasheet."
+    ]
+  },
+  "Grape___healthy": {
+    "crop": "Grape",
+    "disease_name": "Healthy Foliage",
+    "causal_agent": "None (Asymptomatic vegetative tissue)",
+    "typical_symptoms": [
+      "Vibrant, uniform green palmate leaves with intact venation and healthy petioles.",
+      "Absence of chlorotic spots, powdery growths, leaf scorch, or tiger-striping."
+    ],
+    "diagnostic_limitations": "Asymptomatic leaves may harbor latent fungal spores or early sub-clinical viral infections (e.g., Grapevine leafroll-associated viruses).",
+    "cultural_and_sanitation": [
+      "Maintain regular canopy scouting across different rows and vine age cohorts.",
+      "Maintain balanced petiole nutrient management based on annual mid-summer leaf testing.",
+      "Ensure drip irrigation scheduling avoids moisture saturation and drought cycles."
+    ],
+    "biological_options": [
+      "Promote balanced vineyard soil microbiome with composted organic matter and bio-fertilizers."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "No chemical fungicide treatment required for healthy grape foliage.",
+      "active_ingredients_reference": "None required.",
+      "safety_and_ppe": "Standard agricultural field safety (sun hat, boots).",
+      "label_compliance": "Avoid unnecessary preventative sprays to prevent chemical residues and protect vineyard beneficial insect fauna."
+    },
+    "extension_escalation": [
+      "Sudden appearance of localized leaf yellowing, marginal necrosis, or stunted shoot growth."
+    ],
+    "authoritative_references": [
+      "ICAR-NRCG Best Agricultural Practices for Sustainable Viticulture."
+    ]
+  },
+  "Pepper___Bacterial_spot": {
+    "crop": "Chili / Pepper",
+    "disease_name": "Bacterial Spot",
+    "causal_agent": "Xanthomonas campestris pv. vesicatoria (Xanthomonas euvesicatoria) (Bacterium)",
+    "typical_symptoms": [
+      "Small, circular, water-soaked spots on leaves that rapidly enlarge, turn dark brown to black, and often develop a yellow halo.",
+      "Lesion centers become necrotic and papery, frequently tearing or falling out.",
+      "Severe foliar infections lead to extensive leaf yellowing and catastrophic defoliation, exposing fruits to direct sunscald.",
+      "Small, raised, rough wart-like blister lesions on pepper fruits."
+    ],
+    "diagnostic_limitations": "May be confused with Cercospora leaf spot (Frogeye) or Early Blight; however, Bacterial Spot lesions begin as translucent water-soaked spots on the abaxial leaf surface.",
+    "cultural_and_sanitation": [
+      "Use certified pathogen-free seeds and disease-free nursery transplants.",
+      "Implement 2- to 3-year crop rotations with non-solanaceous crops (e.g., corn, beans, cucurbits).",
+      "Use drip irrigation instead of overhead sprinklers to prevent water-splash dispersal of bacterial cells.",
+      "Sanitize field tools and do not work in wet chili/pepper fields."
+    ],
+    "biological_options": [
+      "Bacteriophage treatments specific to Xanthomonas strains where commercially available.",
+      "Bacillus amyloliquefaciens and Bacillus subtilis foliar bio-bactericides applied as preventive protectants."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "Apply preventative protective treatments when weather forecasts predict extended warm, rainy or humid conditions (temperatures 24-30°C).",
+      "active_ingredients_reference": "Fixed copper bactericides (copper hydroxide, copper oxychloride) tank-mixed with mancozeb (which enhances copper ion availability and controls copper-tolerant bacterial strains).",
+      "safety_and_ppe": "Wear chemical-resistant gloves, goggles, respirator, long sleeves, and boots during mixing and spray application.",
+      "label_compliance": "Follow label instructions for harvest intervals (PHI) and maximum copper load per hectare to prevent soil accumulation."
+    },
+    "extension_escalation": [
+      "Rapid defoliation despite copper-mancozeb applications (indicating potential copper resistance).",
+      "Outbreak in commercial transplant nurseries."
+    ],
+    "authoritative_references": [
+      "ICAR-Indian Institute of Spices Research (IISR) / IIHR Chili Pathology Bulletin.",
+      "University of Florida IFAS Extension: Bacterial Spot of Pepper (PP-348)."
+    ]
+  },
+  "Pepper___healthy": {
+    "crop": "Chili / Pepper",
+    "disease_name": "Healthy Foliage",
+    "causal_agent": "None (Asymptomatic vegetative tissue)",
+    "typical_symptoms": [
+      "Glossy, uniform deep-green leaves free from chlorosis, necrotic spotting, or edge curling.",
+      "Vigorous shoot terminals and healthy flower buds."
+    ],
+    "diagnostic_limitations": "Early micro-nutrient deficiencies (e.g., zinc or magnesium) or latent aphid-transmitted viruses (e.g., Cucumber mosaic virus, Chili leaf curl) may be asymptomatic during early incubation.",
+    "cultural_and_sanitation": [
+      "Scout undersides of leaves twice weekly for early signs of thrips, aphids, and mites that vector viral diseases.",
+      "Maintain balanced nitrogen-potassium fertilization to avoid soft succulent growth vulnerable to sucking pests.",
+      "Apply plastic or organic mulch to suppress weeds and stabilize root-zone soil temperature."
+    ],
+    "biological_options": [
+      "Encourage predatory mites, ladybird beetles, and lacewings for natural biocontrol of vector insects."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "No bactericide or fungicide intervention required for healthy crop leaves.",
+      "active_ingredients_reference": "None required.",
+      "safety_and_ppe": "Standard field scouting safety.",
+      "label_compliance": "Refrain from prophylactic bactericide spraying."
+    },
+    "extension_escalation": [
+      "Widespread curling of leaves or uncharacteristic mosaic patterns."
+    ],
+    "authoritative_references": [
+      "ICAR-IIHR Best Management Practices for Chili & Sweet Pepper Cultivation."
+    ]
+  },
+  "general_uncertain": {
+    "crop": "Unverified Crop / Candidate Pathology",
+    "disease_name": "Uncertain / Unsupported Crop Input",
+    "causal_agent": "Undetermined (Out-of-Distribution or Low Diagnostic Margin)",
+    "typical_symptoms": [
+      "Foliar patterns deviate from the verified benchmark dataset or image clarity is insufficient for confirmed classification."
+    ],
+    "diagnostic_limitations": "The automated classifier is strictly trained on verified reference datasets and conservatively reports uncertainty rather than asserting a false diagnosis.",
+    "cultural_and_sanitation": [
+      "Inspect the plant in the field for signs of insect pests, mechanical trauma, or environmental scorch.",
+      "Capture a fresh, well-lit, sharply focused close-up photograph framing the leaf blade with symptoms centered.",
+      "Check adjacent plants to determine whether symptoms are systemic across the field or isolated to individual specimens."
+    ],
+    "biological_options": [
+      "Maintain good field sanitation and ensure proper plant hydration and nutrition."
+    ],
+    "chemical_guidance": {
+      "advisory_threshold": "DO NOT apply chemical pesticides or fungicides based on an uncertain diagnosis.",
+      "active_ingredients_reference": "Consult a certified agronomist before purchasing or applying chemicals.",
+      "safety_and_ppe": "Always follow pesticide safety regulations when any chemical is handled.",
+      "label_compliance": "Applying unverified chemicals without confirmed pathogen identification risks phytotoxicity, wasted capital, and environmental damage."
+    },
+    "extension_escalation": [
+      "Submit a physical sample or clear photograph to your nearest Agricultural Science Center (Krishi Vigyan Kendra / Extension Office) for laboratory examination."
+    ],
+    "authoritative_references": [
+      "FAO Plant Production and Protection Guidelines.",
+      "ICAR Agricultural Extension Network (KVK Advisory)."
+    ]
+  }
+}
